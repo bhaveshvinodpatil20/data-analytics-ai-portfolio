@@ -7,10 +7,10 @@ import streamlit as st
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def load_project_module(folder):
+def load_project_module(folder, filename="project"):
     # Load by file path so numbered folder names need no changes to Python's import path.
-    source = REPO_ROOT / folder / "src" / "project.py"
-    spec = spec_from_file_location(folder, source)
+    source = REPO_ROOT / folder / "src" / f"{filename}.py"
+    spec = spec_from_file_location(f"{folder}.{filename}", source)
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
