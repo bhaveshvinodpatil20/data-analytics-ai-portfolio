@@ -7,13 +7,17 @@ import streamlit as st
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def load_project(folder):
+def load_project_module(folder):
     # Load by file path so numbered folder names need no changes to Python's import path.
     source = REPO_ROOT / folder / "src" / "project.py"
     spec = spec_from_file_location(folder, source)
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.project_details()
+    return module
+
+
+def load_project(folder):
+    return load_project_module(folder).project_details()
 
 
 def page_header(title, description):

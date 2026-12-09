@@ -1,0 +1,10 @@
+issue,count,action
+Exact duplicate rows,24,Keep the first copy
+Extra spaces,60,Trim leading and trailing whitespace
+Blank city,60,Restore city from the store master
+Mixed-case city,60,Use the city spelling in the store master
+Negative quantity,60,Restore positive sales quantity
+Currency text in price,30,Remove the INR prefix
+Unreadable price,30,Restore the fixed list price from the product master
+Non-ISO date,60,Parse day-first formats and write ISO dates
+Duplicates after normalization,0,Keep the first normalized copy
