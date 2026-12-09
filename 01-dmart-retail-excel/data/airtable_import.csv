@@ -1,0 +1,38 @@
+record_type,record_id,name,category,unit_price,city,region
+Product,P001,Toor Dal 1 kg,Grocery,149.0,,
+Product,P002,Poha 500 g,Grocery,54.0,,
+Product,P003,Cooking Oil 1 L,Grocery,142.0,,
+Product,P004,Basmati Rice 5 kg,Staples,479.0,,
+Product,P005,Wheat Atta 5 kg,Staples,239.0,,
+Product,P006,Sugar 1 kg,Staples,49.0,,
+Product,P007,Shampoo 340 ml,Personal Care,219.0,,
+Product,P008,Bath Soap 4 Pack,Personal Care,124.0,,
+Product,P009,Toothpaste 150 g,Personal Care,89.0,,
+Product,P010,Detergent 2 kg,Home Care,249.0,,
+Product,P011,Floor Cleaner 1 L,Home Care,159.0,,
+Product,P012,Dishwash Gel 500 ml,Home Care,105.0,,
+Product,P013,Assam Tea 500 g,Beverages,245.0,,
+Product,P014,Mango Drink 1 L,Beverages,88.0,,
+Product,P015,Instant Coffee 100 g,Beverages,279.0,,
+Product,P016,Masala Namkeen 400 g,Snacks,109.0,,
+Product,P017,Glucose Biscuits 300 g,Snacks,42.0,,
+Product,P018,Potato Chips 90 g,Snacks,35.0,,
+Product,P019,Toned Milk 1 L,Dairy,61.0,,
+Product,P020,Paneer 200 g,Dairy,99.0,,
+Product,P021,Curd 400 g,Dairy,53.0,,
+Product,P022,Cotton T-Shirt,Apparel,329.0,,
+Product,P023,Kids Shorts,Apparel,259.0,,
+Product,P024,Cotton Socks 3 Pack,Apparel,139.0,,
+Store,ST01,DMart Delhi,,,Delhi,North
+Store,ST02,DMart Jaipur,,,Jaipur,North
+Store,ST03,DMart Lucknow,,,Lucknow,North
+Store,ST04,DMart Bengaluru,,,Bengaluru,South
+Store,ST05,DMart Hyderabad,,,Hyderabad,South
+Store,ST06,DMart Chennai,,,Chennai,South
+Store,ST07,DMart Kolkata,,,Kolkata,East
+Store,ST08,DMart Bhubaneswar,,,Bhubaneswar,East
+Store,ST09,DMart Mumbai,,,Mumbai,West
+Store,ST10,DMart Pune,,,Pune,West
+Store,ST11,DMart Ahmedabad,,,Ahmedabad,West
+Store,ST12,DMart Indore,,,Indore,Central
+Store,ST13,DMart Bhopal,,,Bhopal,Central
