@@ -1,0 +1,41 @@
+code,name,city,state,zone
+NDLS,New Delhi,New Delhi,Delhi,NR
+NZM,Hazrat Nizamuddin,New Delhi,Delhi,NR
+AGC,Agra Cantt,Agra,Uttar Pradesh,NCR
+GWL,Gwalior Junction,Gwalior,Madhya Pradesh,NCR
+VGLJ,Virangana Lakshmibai Jhansi,Jhansi,Uttar Pradesh,NCR
+BPL,Bhopal Junction,Bhopal,Madhya Pradesh,WCR
+NGP,Nagpur Junction,Nagpur,Maharashtra,CR
+BPQ,Balharshah Junction,Ballarpur,Maharashtra,CR
+SC,Secunderabad Junction,Hyderabad,Telangana,SCR
+KZJ,Kazipet Junction,Warangal,Telangana,SCR
+BZA,Vijayawada Junction,Vijayawada,Andhra Pradesh,SCR
+MAS,MGR Chennai Central,Chennai,Tamil Nadu,SR
+AJJ,Arakkonam Junction,Arakkonam,Tamil Nadu,SR
+KPD,Katpadi Junction,Vellore,Tamil Nadu,SR
+SBC,KSR Bengaluru City,Bengaluru,Karnataka,SWR
+MYS,Mysuru Junction,Mysuru,Karnataka,SWR
+SA,Salem Junction,Salem,Tamil Nadu,SR
+ED,Erode Junction,Erode,Tamil Nadu,SR
+CBE,Coimbatore Junction,Coimbatore,Tamil Nadu,SR
+PGT,Palakkad Junction,Palakkad,Kerala,SR
+TCR,Thrissur,Thrissur,Kerala,SR
+ERS,Ernakulam Junction,Kochi,Kerala,SR
+TVC,Thiruvananthapuram Central,Thiruvananthapuram,Kerala,SR
+CSMT,Chhatrapati Shivaji Maharaj Terminus,Mumbai,Maharashtra,CR
+TNA,Thane,Thane,Maharashtra,CR
+LNL,Lonavala,Lonavala,Maharashtra,CR
+PUNE,Pune Junction,Pune,Maharashtra,CR
+MMCT,Mumbai Central,Mumbai,Maharashtra,WR
+ST,Surat,Surat,Gujarat,WR
+BRC,Vadodara Junction,Vadodara,Gujarat,WR
+ADI,Ahmedabad Junction,Ahmedabad,Gujarat,WR
+JP,Jaipur Junction,Jaipur,Rajasthan,NWR
+AWR,Alwar Junction,Alwar,Rajasthan,NWR
+RE,Rewari Junction,Rewari,Haryana,NWR
+CNB,Kanpur Central,Kanpur,Uttar Pradesh,NCR
+PRYJ,Prayagraj Junction,Prayagraj,Uttar Pradesh,NCR
+DDU,Pt Deen Dayal Upadhyaya Junction,Mughalsarai,Uttar Pradesh,ECR
+GAYA,Gaya Junction,Gaya,Bihar,ECR
+DHN,Dhanbad Junction,Dhanbad,Jharkhand,ECR
+HWH,Howrah Junction,Howrah,West Bengal,ER

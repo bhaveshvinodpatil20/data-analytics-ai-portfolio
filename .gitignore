@@ -19,3 +19,7 @@ venv/
 *.pbix.bak
 .streamlit/secrets.toml
 ~$*
+
+# Local RailConnect reservations
+/03-railconnect-python/data/bookings.json
+/03-railconnect-python/data/bookings.lock

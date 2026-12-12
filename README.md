@@ -20,7 +20,7 @@ We are Bhavesh Patil and Raj Patil, two students building an end-to-end analytic
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | DMart Retail | Retail | Excel | PivotTables, KPI dashboards | Coming soon | [Code](01-dmart-retail-excel/src/) |
 | 2 | SecureBank SQL | Banking | SQL | Joins, CTEs, window functions | Coming soon | [Code](02-securebank-sql/src/) |
-| 3 | RailConnect | Rail transport | Python, pandas | Data cleaning, aggregation | Coming soon | [Code](03-railconnect-python/src/) |
+| 3 | RailConnect | Rail transport | Python, pandas, Streamlit | OOP, reservation logic, scraping | [Local demo](03-railconnect-python/#live-demo) | [Code](03-railconnect-python/src/) |
 | 4 | WorldScope Population | Demographics | Power BI | Data modeling, DAX | Coming soon | [Code](04-worldscope-powerbi/src/) |
 | 5 | StayScope | Hospitality | Tableau | Geographic analysis, dashboard filters | Coming soon | [Code](05-stayscope-tableau/src/) |
 | 6 | Smart Retail EDA | Retail | Python, pandas, Plotly | Exploratory analysis, outlier detection | Coming soon | [Code](06-smart-retail-eda/src/) |
