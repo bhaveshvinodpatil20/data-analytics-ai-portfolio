@@ -1,7 +1,7 @@
 def project_details():
     return {
-        "title": "Smart Retail — Sales Insights & Analytics",
-        "problem": "How do promotions, delivery and repeat purchasing shape omnichannel sales?",
-        "tools": "Python, pandas, SciPy, seaborn, Plotly, Streamlit",
-        "status": "Complete",
+        "title": "Smart Retail EDA",
+        "problem": "What seasonal patterns and unusual orders appear in Indian retail data?",
+        "tools": "Python, pandas, Plotly",
+        "status": "Coming soon",
     }
