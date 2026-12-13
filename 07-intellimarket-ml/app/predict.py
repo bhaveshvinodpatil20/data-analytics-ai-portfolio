@@ -3,7 +3,10 @@ from pathlib import Path
 import joblib
 
 
-def load(folder=Path(__file__).resolve().parents[1] / "models"):
+def load(folder=None):
+    if folder is None:
+        here = Path(__file__).resolve().parent
+        folder = (here.parent if here.name == "src" else here) / "models"
     return json.loads((folder / "metrics.json").read_text()), {task: joblib.load(
         folder / (task + ".joblib")) for task in ("price", "churn", "segments")}
 

@@ -1,10 +1,10 @@
----
-title: IntelliMarket AI
-sdk: docker
-app_port: 7860
----
 # IntelliMarket AI
 
-Explore catalog MRP, 120-day churn and customer groups using simulated retail data. Set GEMINI_API_KEY in Space secrets for optional commentary. Without a key the same buttons use local templates.
+Run this app with Python 3.11. In Streamlit Community Cloud select
+`07-intellimarket-ml/app/app.py` as the main file. The adjacent requirements
+file pins the runtime packages used by the saved models.
+
+Set `GEMINI_API_KEY` in Streamlit Secrets for optional insights. Without a key
+the app uses local templates. See the [deployment guide](../README.md#deploy-on-streamlit-community-cloud).
 
 Bhavesh Patil and Raj Patil

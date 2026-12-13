@@ -6,7 +6,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE))
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
 from predict import load, risk
 import ai_insights as ai
 

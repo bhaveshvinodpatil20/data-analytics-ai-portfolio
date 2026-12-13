@@ -1,5 +1,4 @@
 from unittest.mock import patch
-import runpy
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -91,10 +90,17 @@ def test_app(monkeypatch, online):
         assert api.generate_content.call_count == (3 if online else 0)
 
 
-def test_upload_scope(monkeypatch):
-    monkeypatch.setenv("HF_TOKEN", "fixture")
-    monkeypatch.setenv("HF_SPACE_ID", "student/demo")
-    with patch("huggingface_hub.upload_folder") as upload:
-        runpy.run_path(str(ROOT / "deploy/deploy_hf.py"), run_name="__main__")
-        assert upload.call_args.kwargs["folder_path"] == str(ROOT / "app")
+def test_secret_precedence(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "environment")
+    with patch("streamlit.secrets", {"GEMINI_API_KEY": "cloud"}):
+        assert ai.key() == "cloud"
+    with patch("streamlit.secrets", {}):
+        assert ai.key() == "environment"
 
+
+def test_root_launch(monkeypatch):
+    monkeypatch.chdir(ROOT.parent)
+    app = AppTest.from_file(str(ROOT / "app/app.py"), default_timeout=30).run()
+    assert not app.exception
+    assert len(app.tabs) == 6
+    assert all(tab.children for tab in app.tabs)
