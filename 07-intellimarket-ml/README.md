@@ -1,6 +1,7 @@
 # IntelliMarket AI — Integrated Machine Learning Business Intelligence Platform
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-orange) ![Streamlit](https://img.shields.io/badge/Streamlit-1.45.1-red)
+[![IntelliMarket Live Demo](https://img.shields.io/badge/IntelliMarket-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://intellimarket-ml.streamlit.app/)
 
 ## Business Problem
 
@@ -155,7 +156,7 @@ For an existing Docker Space, set HF_TOKEN and HF_SPACE_ID in the environment. F
 
 ## Live Demo
 
-[Open the local demo on port 7860](http://localhost:7860) after starting Streamlit. A public Space has not been published.
+[Open IntelliMarket AI on Streamlit](https://intellimarket-ml.streamlit.app/)
 
 ## Skills demonstrated
 
