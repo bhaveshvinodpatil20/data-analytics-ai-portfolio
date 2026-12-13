@@ -1,7 +1,7 @@
 def project_details():
     return {
-        "title": "WorldScope Population",
-        "problem": "How does India's population growth compare with other countries?",
-        "tools": "Power BI",
-        "status": "Coming soon",
+        "title": "WorldScope — Global Population Analytics Dashboard",
+        "problem": "Where is population growing, and how do age and urbanisation differ?",
+        "tools": "Power BI · Python · Plotly",
+        "status": "Interactive web dashboard and Power BI build kit available",
     }
