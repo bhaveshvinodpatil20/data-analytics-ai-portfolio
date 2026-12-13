@@ -1,0 +1,61 @@
+number,name,type,source,destination,departure,arrival,distance_km,running_days
+31001,Capital Rajdhani,Rajdhani,NDLS,HWH,09:00,03:05,1450,Mon|Wed|Thu|Fri|Sat|Sun
+31002,Capital Rajdhani,Rajdhani,HWH,NDLS,13:15,07:20,1450,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31003,Capital Superfast,Superfast,NDLS,HWH,19:00,16:44,1450,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31004,Capital Superfast,Superfast,HWH,NDLS,13:00,10:44,1450,Mon|Wed|Thu|Fri|Sat|Sun
+31005,Western Shatabdi,Shatabdi,MMCT,ADI,20:30,02:28,493,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31006,Western Shatabdi,Shatabdi,ADI,MMCT,11:45,17:43,493,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31007,Western Vande Bharat,Vande Bharat,MMCT,ADI,14:15,19:46,493,Mon|Wed|Thu|Fri|Sat|Sun
+31008,Western Vande Bharat,Vande Bharat,ADI,MMCT,16:00,21:31,493,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31009,Deccan Express,Express,CSMT,PUNE,18:00,21:39,192,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31010,Deccan Express,Express,PUNE,CSMT,07:45,11:24,192,Mon|Wed|Thu|Fri|Sat|Sun
+31011,Deccan Superfast,Superfast,CSMT,PUNE,15:30,18:29,192,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31012,Deccan Superfast,Superfast,PUNE,CSMT,13:30,16:29,192,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31013,Pink City Shatabdi,Shatabdi,NDLS,JP,18:30,22:17,308,Mon|Wed|Thu|Fri|Sat|Sun
+31014,Pink City Shatabdi,Shatabdi,JP,NDLS,17:15,21:02,308,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31015,Pink City Express,Express,NDLS,JP,17:15,23:01,308,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31016,Pink City Express,Express,JP,NDLS,13:15,19:01,308,Mon|Wed|Thu|Fri|Sat|Sun
+31017,Central Shatabdi,Shatabdi,NDLS,BPL,13:30,22:00,702,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31018,Central Shatabdi,Shatabdi,BPL,NDLS,13:00,21:30,702,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31019,Central Vande Bharat,Vande Bharat,NDLS,BPL,18:30,02:22,702,Mon|Wed|Thu|Fri|Sat|Sun
+31020,Central Vande Bharat,Vande Bharat,BPL,NDLS,12:30,20:22,702,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31021,Vidarbha Express,Express,BPL,BPQ,21:45,08:42,598,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31022,Vidarbha Express,Express,BPQ,BPL,10:15,21:12,598,Mon|Wed|Thu|Fri|Sat|Sun
+31023,Vidarbha Superfast,Superfast,BPL,BPQ,17:15,02:07,598,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31024,Vidarbha Superfast,Superfast,BPQ,BPL,07:00,15:52,598,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31025,Telangana Express,Express,BPQ,SC,08:45,15:32,369,Mon|Wed|Thu|Fri|Sat|Sun
+31026,Telangana Express,Express,SC,BPQ,06:00,12:47,369,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31027,Telangana Superfast,Superfast,BPQ,SC,15:45,21:15,369,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31028,Telangana Superfast,Superfast,SC,BPQ,14:15,19:45,369,Mon|Wed|Thu|Fri|Sat|Sun
+31029,Coromandel Express,Express,SC,MAS,10:30,00:56,785,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31030,Coromandel Express,Express,MAS,SC,21:00,11:26,785,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31031,Coromandel Superfast,Superfast,SC,MAS,13:00,00:42,785,Mon|Wed|Thu|Fri|Sat|Sun
+31032,Coromandel Superfast,Superfast,MAS,SC,21:00,08:42,785,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31033,Cauvery Shatabdi,Shatabdi,MAS,MYS,11:30,17:37,500,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31034,Cauvery Shatabdi,Shatabdi,MYS,MAS,12:15,18:22,500,Mon|Wed|Thu|Fri|Sat|Sun
+31035,Cauvery Vande Bharat,Vande Bharat,MAS,MYS,18:30,00:11,500,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31036,Cauvery Vande Bharat,Vande Bharat,MYS,MAS,22:45,04:26,500,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31037,Kongu Express,Express,SBC,CBE,13:15,20:11,373,Mon|Wed|Thu|Fri|Sat|Sun
+31038,Kongu Express,Express,CBE,SBC,13:15,20:11,373,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31039,Kongu Superfast,Superfast,SBC,CBE,13:00,18:39,373,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31040,Kongu Superfast,Superfast,CBE,SBC,22:15,03:54,373,Mon|Wed|Thu|Fri|Sat|Sun
+31041,Malabar Express,Express,CBE,TVC,10:45,18:28,411,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31042,Malabar Express,Express,TVC,CBE,12:00,19:43,411,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31043,Malabar Vande Bharat,Vande Bharat,CBE,TVC,19:45,00:28,411,Mon|Wed|Thu|Fri|Sat|Sun
+31044,Malabar Vande Bharat,Vande Bharat,TVC,CBE,07:00,11:43,411,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31045,Southern Capital Rajdhani,Rajdhani,NZM,SC,18:30,15:15,1661,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31046,Southern Capital Rajdhani,Rajdhani,SC,NZM,12:15,09:00,1661,Mon|Wed|Thu|Fri|Sat|Sun
+31047,Southern Capital Superfast,Superfast,NZM,SC,19:15,20:10,1661,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31048,Southern Capital Superfast,Superfast,SC,NZM,08:45,09:40,1661,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31049,Coastal Express,Express,MAS,TVC,08:15,01:26,909,Mon|Wed|Thu|Fri|Sat|Sun
+31050,Coastal Express,Express,TVC,MAS,21:15,14:26,909,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31051,Coastal Superfast,Superfast,MAS,TVC,18:00,08:02,909,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31052,Coastal Superfast,Superfast,TVC,MAS,15:45,05:47,909,Mon|Wed|Thu|Fri|Sat|Sun
+31053,Gujarat Link Express,Express,PUNE,ADI,15:15,03:24,650,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31054,Gujarat Link Express,Express,ADI,PUNE,07:00,19:09,650,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31055,Gujarat Link Superfast,Superfast,PUNE,ADI,22:00,07:53,650,Mon|Wed|Thu|Fri|Sat|Sun
+31056,Gujarat Link Superfast,Superfast,ADI,PUNE,13:45,23:38,650,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31057,Ganga Express,Express,PRYJ,HWH,08:45,23:49,815,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31058,Ganga Express,Express,HWH,PRYJ,16:15,07:19,815,Mon|Wed|Thu|Fri|Sat|Sun
+31059,Ganga Superfast,Superfast,PRYJ,HWH,15:45,03:59,815,Mon|Tue|Wed|Thu|Fri|Sat|Sun
+31060,Ganga Superfast,Superfast,HWH,PRYJ,20:00,08:14,815,Mon|Tue|Wed|Thu|Fri|Sat|Sun
