@@ -1,7 +1,7 @@
 def project_details():
     return {
-        "title": "IntelliMarket ML",
-        "problem": "Which customers are most likely to respond to a retail campaign?",
-        "tools": "Python, scikit-learn",
-        "status": "Coming soon",
+        "title": "IntelliMarket AI",
+        "problem": "How should retailers estimate MRP and prioritize retention campaigns?",
+        "tools": "Python, scikit-learn, Streamlit",
+        "status": "Local demo",
     }
