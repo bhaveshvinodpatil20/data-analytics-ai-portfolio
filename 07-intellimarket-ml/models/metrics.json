@@ -1,0 +1,231 @@
+{
+  "price": {
+    "winner": "GradientBoostingRegressor",
+    "comparison": {
+      "LinearRegression": {
+        "MAE": 7538.423692313442,
+        "RMSE": 11153.613432313508,
+        "R2": 0.7230028824178034,
+        "cv_mean": 0.5545243399678199,
+        "cv_std": 0.09300220548667167
+      },
+      "Ridge": {
+        "MAE": 7347.091880931408,
+        "RMSE": 10996.011789364957,
+        "R2": 0.7307755697121174,
+        "cv_mean": 0.5679279458613614,
+        "cv_std": 0.09974366278727106
+      },
+      "Lasso": {
+        "MAE": 7540.136710944114,
+        "RMSE": 11158.731645788263,
+        "R2": 0.7227486050618424,
+        "cv_mean": 0.5546755714446766,
+        "cv_std": 0.09298540347564749
+      },
+      "RandomForestRegressor": {
+        "MAE": 2962.653944865898,
+        "RMSE": 7511.767101431908,
+        "R2": 0.8743598917868475,
+        "cv_mean": 0.832342179754834,
+        "cv_std": 0.06744838888151844
+      },
+      "GradientBoostingRegressor": {
+        "MAE": 2947.018381851417,
+        "RMSE": 7188.559399837994,
+        "R2": 0.8849390900102035,
+        "cv_mean": 0.8927954707645511,
+        "cv_std": 0.03659116443309316
+      },
+      "Tuned GradientBoostingRegressor": {
+        "MAE": 3011.568691198667,
+        "RMSE": 7217.787823674293,
+        "R2": 0.8840015207769454,
+        "cv_mean": 0.8920379428546582,
+        "cv_std": 0.037406224740255116
+      }
+    },
+    "search": {
+      "gradientboostingregressor__n_estimators": 120,
+      "gradientboostingregressor__max_depth": 3
+    },
+    "radius": 13794.218861954621,
+    "coverage": 0.925,
+    "permutation": {
+      "brand_tier": 1.6564712382890667,
+      "sub_category": 1.562019707843415,
+      "warranty_months": 0.05486269547010788,
+      "rating": 0.017518836436292057,
+      "weight_kg": 0.017139384352386006,
+      "rating_count": 0.002947607834538698,
+      "category": -0.0008756651583249897,
+      "launch_year": -0.0032097120707972513
+    },
+    "weights": {
+      "sub_category_Laptops": 0.47609275568269555,
+      "brand_tier_Premium": 0.23818805744042784,
+      "weight_kg": 0.20070847385988913,
+      "sub_category_Smartphones": 0.025828562113712174,
+      "warranty_months": 0.02012713196560303,
+      "sub_category_TVs": 0.01733781250633955,
+      "rating_count": 0.008852570198908054,
+      "rating": 0.007746524348788076,
+      "sub_category_Small Appliances": 0.0016263140936463212,
+      "launch_year": 0.0014325843548982475,
+      "brand_tier_Value": 0.0013870456507560954,
+      "category_Electronics": 0.0003070710446909032
+    }
+  },
+  "churn": {
+    "winner": "RandomForestClassifier",
+    "comparison": {
+      "LogisticRegression": {
+        "cv_mean": 0.8041555004135649,
+        "cv_std": 0.012388077847443304,
+        "threshold": 0.35,
+        "accuracy": 0.7155457552370452,
+        "precision": 0.7093023255813954,
+        "recall": 0.9432989690721649,
+        "F1": 0.8097345132743363,
+        "ROC_AUC": 0.8126566217287866,
+        "PR_AUC": 0.8840059134480104
+      },
+      "DecisionTreeClassifier": {
+        "cv_mean": 0.789059553349876,
+        "cv_std": 0.007556721317090802,
+        "threshold": 0.3,
+        "accuracy": 0.6990077177508269,
+        "precision": 0.7003891050583657,
+        "recall": 0.9278350515463918,
+        "F1": 0.7982261640798226,
+        "ROC_AUC": 0.7837721385144065,
+        "PR_AUC": 0.869490863013708
+      },
+      "RandomForestClassifier": {
+        "cv_mean": 0.8072671629445821,
+        "cv_std": 0.012886423706602677,
+        "threshold": 0.4,
+        "accuracy": 0.7188533627342889,
+        "precision": 0.7159841479524438,
+        "recall": 0.9312714776632303,
+        "F1": 0.8095593726661687,
+        "ROC_AUC": 0.8049273063706053,
+        "PR_AUC": 0.8760473803148414
+      },
+      "GradientBoostingClassifier": {
+        "cv_mean": 0.8064615384615383,
+        "cv_std": 0.009971835048151186,
+        "threshold": 0.35,
+        "accuracy": 0.7056229327453142,
+        "precision": 0.703751617076326,
+        "recall": 0.9347079037800687,
+        "F1": 0.8029520295202952,
+        "ROC_AUC": 0.8036399682791435,
+        "PR_AUC": 0.8770592172392212
+      }
+    },
+    "matrix": [
+      [
+        110,
+        215
+      ],
+      [
+        40,
+        542
+      ]
+    ],
+    "customers": 4532,
+    "rate": 0.6414386584289496,
+    "permutation": {
+      "recency": 0.2096466649043968,
+      "frequency": 0.01714952859282755,
+      "tenure": 0.013405586395277039,
+      "avg_rating": 0.003262842541193004,
+      "return_rate": 0.0023931623931623034,
+      "membership": 0.001147237642082947,
+      "avg_order": 0.0010071371927041588,
+      "city_tier": 0.00011278526742438307,
+      "monetary": 0.0001101418627191079,
+      "avg_delivery": 4.670014979281841e-05,
+      "app_share": -1.8503832936833664e-05,
+      "discount_affinity": -0.0008524980174465605,
+      "gap_trend": -0.0008846594413605321,
+      "online_share": -0.002641642435456911
+    },
+    "weights": {
+      "recency": 0.45421280859462193,
+      "tenure": 0.11053657715529563,
+      "frequency": 0.10312901106883621,
+      "monetary": 0.06702987907985454,
+      "gap_trend": 0.046888774383982396,
+      "discount_affinity": 0.041732455290906995,
+      "avg_order": 0.039001447323779484,
+      "avg_rating": 0.03501386513870362,
+      "avg_delivery": 0.027084870287367106,
+      "return_rate": 0.02325593798366312,
+      "app_share": 0.0180092847704766,
+      "online_share": 0.017866436370356908
+    }
+  },
+  "segments": {
+    "k": 3,
+    "scores": [
+      0.24509008407330488,
+      0.27135921271899394,
+      0.25307218144486665,
+      0.21637746102906272,
+      0.21004161304393076,
+      0.21547814190635373,
+      0.19200599149812508
+    ],
+    "comparison": {
+      "KMeans": {
+        "groups": 3,
+        "noise": 0,
+        "silhouette": 0.2809921103638875
+      },
+      "AgglomerativeClustering": {
+        "groups": 3,
+        "noise": 0,
+        "silhouette": 0.2637031743667698
+      },
+      "DBSCAN": {
+        "groups": 3,
+        "noise": 160,
+        "silhouette": 0.04763457532159976
+      }
+    },
+    "profiles": [
+      {
+        "recency": 433.05,
+        "frequency": 2.35,
+        "monetary": 22126.85,
+        "return_rate": 0.02,
+        "discount_affinity": 9.5,
+        "customers": 1679,
+        "name": "Dormant shoppers",
+        "action": "Send a reminder and measure reactivation."
+      },
+      {
+        "recency": 439.79,
+        "frequency": 2.62,
+        "monetary": 36497.57,
+        "return_rate": 0.58,
+        "discount_affinity": 9.91,
+        "customers": 641,
+        "name": "Frequent returners",
+        "action": "Offer product guidance and track returns."
+      },
+      {
+        "recency": 160.57,
+        "frequency": 8.38,
+        "monetary": 160628.93,
+        "return_rate": 0.12,
+        "discount_affinity": 9.9,
+        "customers": 2212,
+        "name": "Loyal spenders",
+        "action": "Test early access and measure repeat margin."
+      }
+    ]
+  }
+}
