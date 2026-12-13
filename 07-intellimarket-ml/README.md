@@ -82,7 +82,7 @@ flowchart TD
 4. **Design campaigns.** [Notebook 04](notebooks/04_customer_segmentation.ipynb) log-transforms RFM and scales it alongside return rate and mean discount. Compare k from 2 to 8, check the [elbow](images/selection.png) and use silhouette to choose a partition. PCA projects the result for inspection.
    _Screenshot placeholder — [PCA](images/segments.png) and [Ward tree](images/ward.png)._
 
-5. **Package and test.** Save preprocessing with each estimator so the app applies the training transformations. Copy only the runtime files into the Space bundle.
+5. **Package and test.** Save preprocessing with each estimator so the app applies the training transformations. Copy only the runtime files into the app folder.
    _Screenshot placeholder — local dashboard and offline report._
 
 ## Key Insights
@@ -131,7 +131,7 @@ From the repository root in PowerShell with Python 3.11 and the existing virtual
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m streamlit run 07-intellimarket-ml/app/app.py --server.port 7860
+.venv\Scripts\python.exe -m streamlit run 07-intellimarket-ml/app/app.py
 ```
 
 To retrain from Project 06 and refresh the bundle, use a second terminal at the repository root.
@@ -149,13 +149,38 @@ $py = "..\.venv\Scripts\python.exe"
 & $py -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 notebooks/*.ipynb
 ```
 
-The notebook command repeats training and refreshes the bundle. See [.env.example](.env.example) for variable names. Set GEMINI_API_KEY in the environment or Streamlit secrets and optionally set GEMINI_MODEL in the environment. The default is `gemini-3.1-flash-lite` ([pricing](https://ai.google.dev/gemini-api/docs/pricing), [Python SDK](https://ai.google.dev/gemini-api/docs/text-generation)). The app sends summaries only on button clicks. Use simulated records with the free tier. Missing keys, empty answers and request failures use local templates.
+The notebook command repeats training and refreshes the bundle. See [.env.example](.env.example) for variable names. The app checks Streamlit Secrets first and then the environment for GEMINI_API_KEY. Set the key in either location and optionally set GEMINI_MODEL in the environment. The default is `gemini-3.1-flash-lite` ([pricing](https://ai.google.dev/gemini-api/docs/pricing), [Python SDK](https://ai.google.dev/gemini-api/docs/text-generation)). The app sends summaries only on button clicks. Use simulated records with the free tier. Missing keys, empty answers and request failures use local templates.
 
-For an existing Docker Space, set HF_TOKEN and HF_SPACE_ID in the environment. From this project directory run `& $py -m deploy.deploy_hf` to publish the app folder. Keep credentials out of the bundle.
+### Deploy on Streamlit Community Cloud
+
+1. Make sure the GitHub branch contains the complete `07-intellimarket-ml/app/` folder, including the three model files, metrics, charts and CSVs.
+2. At [Community Cloud](https://share.streamlit.io/), select **Create app** and choose the existing GitHub app option.
+3. Select `bhaveshvinodpatil20/data-analytics-ai-portfolio`, choose the branch containing these changes (`main` after merge), and enter `07-intellimarket-ml/app/app.py` as the main file.
+4. In **Advanced settings**, select **Python 3.11**. Cloud uses the [requirements file beside the entry point](app/requirements.txt). For Gemini, add `GEMINI_API_KEY = "your-key"` in the Secrets field only. Leave it empty for offline mode.
+5. Select **Deploy**. Open the app URL, check all six tabs and create a report. Confirm the badge shows the expected mode.
+
+See the [Streamlit deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+
+```mermaid
+flowchart LR
+    G[GitHub] --> C[Streamlit Community Cloud] --> A[IntelliMarket app]
+    S[Streamlit Secrets] -->|API key| M[Gemini]
+    A -->|Request insights| M
+    A -->|Missing key or API error| F[Offline templates]
+```
+
+### Run with Docker (optional)
+
+From the repository root, build the app image and map Streamlit's default container port to a local port of your choice.
+
+```powershell
+docker build -t intellimarket 07-intellimarket-ml/app
+docker run --rm -p 8502:8501 intellimarket
+```
 
 ## Live Demo
 
-[Open the local demo on port 7860](http://localhost:7860) after starting Streamlit. A public Space has not been published.
+[Open Streamlit locally](http://localhost:8501) when the default port is free. If another app is running, use the URL printed in the terminal.
 
 ## Skills demonstrated
 

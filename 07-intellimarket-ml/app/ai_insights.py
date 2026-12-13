@@ -2,13 +2,13 @@ import os
 
 
 def key():
-    if os.getenv("GEMINI_API_KEY"):
-        return os.environ["GEMINI_API_KEY"]
     try:
         import streamlit as st
-        return st.secrets.get("GEMINI_API_KEY")
+        secret = st.secrets.get("GEMINI_API_KEY")
     except Exception:
-        return None
+        # Local runs may have no secrets file.
+        secret = None
+    return secret or os.getenv("GEMINI_API_KEY")
 
 
 def respond(instructions, fallback):
