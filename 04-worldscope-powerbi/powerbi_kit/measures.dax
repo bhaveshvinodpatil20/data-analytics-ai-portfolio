@@ -1,0 +1,126 @@
+Selected Year =
+// Use the last visible year for cards with several years.
+SELECTEDVALUE(DimYear[year], MAX(DimYear[year]))
+
+Total Population =
+// Count each economy once at the end of the selection.
+VAR y = [Selected Year]
+RETURN CALCULATE(SUM(FactPopulationWide[SP.POP.TOTL]), DimYear[year] = y)
+
+World Population =
+// Only the year should affect the benchmark.
+VAR y = [Selected Year]
+RETURN CALCULATE(MAX('World'[SP.POP.TOTL]), DimYear[year] = y)
+
+Previous Population =
+// Clear decade and year filters to reach earlier rows.
+VAR y = [Selected Year] - 1
+RETURN CALCULATE([Total Population], FILTER(ALL(DimYear), DimYear[year] = y))
+
+Population 10 Years Ago =
+// Clear decade and year filters to reach earlier rows.
+VAR y = [Selected Year] - 10
+RETURN CALCULATE([Total Population], FILTER(ALL(DimYear), DimYear[year] = y))
+
+Population YoY % =
+// Leave the first year blank.
+VAR priorPop = [Previous Population]
+RETURN DIVIDE([Total Population] - priorPop, priorPop)
+
+CAGR 1990-latest =
+// Keep geography but use the full time span.
+VAR y = MAXX(ALL(DimYear), DimYear[year])
+VAR startPop = CALCULATE([Total Population], REMOVEFILTERS(DimYear), DimYear[year] = 1990)
+VAR endPop = CALCULATE([Total Population], REMOVEFILTERS(DimYear), DimYear[year] = y)
+RETURN IF(startPop > 0 && endPop > 0 && y > 1990, POWER(endPop / startPop, 1 / (y - 1990)) - 1)
+
+Population Share of World % =
+// Use the published denominator.
+DIVIDE([Total Population], [World Population])
+
+Country Rank =
+// Compare names inside the current slicer selection.
+IF(ISINSCOPE(DimCountry[name]), RANKX(ALLSELECTED(DimCountry[name]), [Total Population], , DESC, DENSE))
+
+Top N Filter =
+// Include ties at the cutoff.
+VAR n = SELECTEDVALUE('Top N'[N], 10)
+RETURN IF(NOT ISBLANK([Country Rank]) && [Country Rank] <= n, 1, 0)
+
+Avg Life Expectancy =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.DYN.LE00.IN]), DimYear[year] = y)
+
+Fertility Rate =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.DYN.TFRT.IN]), DimYear[year] = y)
+
+Urban % =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.URB.TOTL.IN.ZS]), DimYear[year] = y) / 100
+
+Children % =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.0014.TO.ZS]), DimYear[year] = y) / 100
+
+Working Age % =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.1564.TO.ZS]), DimYear[year] = y) / 100
+
+Seniors % =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.65UP.TO.ZS]), DimYear[year] = y) / 100
+
+GDP per Person =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[NY.GDP.PCAP.CD]), DimYear[year] = y)
+
+Annual Growth % =
+// Equal weight for reporting economies in this year.
+VAR y = [Selected Year]
+RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.GROW]), DimYear[year] = y) / 100
+
+Dependency Ratio =
+// Dependents per 100 working-age people.
+100 * DIVIDE([Children %] + [Seniors %], [Working Age %])
+
+Median-age proxy =
+// Interpolate within a uniform age band. Use only for one economy.
+VAR kids = [Children %]
+VAR workers = [Working Age %]
+RETURN IF(HASONEVALUE(DimCountry[iso3]) && NOT ISBLANK(kids) && workers > 0,
+    SWITCH(TRUE(), kids >= 0.5, 15 * DIVIDE(0.5, kids),
+        kids + workers >= 0.5, 15 + 50 * DIVIDE(0.5 - kids, workers), BLANK()))
+
+Growth Category =
+// Classify the published annual rate.
+VAR g = [Annual Growth %]
+RETURN SWITCH(TRUE(), ISBLANK(g), "Unavailable", g < 0, "Shrinking", g < 0.01, "Below 1%", "At least 1%")
+
+World Life Expectancy =
+// Benchmark in years.
+VAR y = [Selected Year]
+RETURN CALCULATE(MAX('World'[SP.DYN.LE00.IN]), DimYear[year] = y)
+
+Gap vs World =
+// Positive means longer life expectancy.
+IF(NOT ISBLANK([Avg Life Expectancy]) && NOT ISBLANK([World Life Expectancy]), [Avg Life Expectancy] - [World Life Expectancy])
+
+Overview Title =
+// Follow the snapshot slicer.
+"Population by economy | " & FORMAT([Selected Year], "0")
+
+Country Title =
+// Show the drill-through context.
+SELECTEDVALUE(DimCountry[name], "Selected economies") & " | " & FORMAT([Selected Year], "0")
+
+Indicator Value =
+// Avoid mixing units in the long table.
+IF(HASONEVALUE(DimIndicator[indicator_code]) && HASONEVALUE(DimCountry[iso3]) && HASONEVALUE(DimYear[year]), MAX(FactPopulation[value]))

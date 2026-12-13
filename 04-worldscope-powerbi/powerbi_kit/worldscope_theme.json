@@ -1,0 +1,34 @@
+{
+  "name": "WorldScope",
+  "dataColors": [
+    "#146C63",
+    "#31599C",
+    "#CF6F35",
+    "#8F5094",
+    "#A18B22",
+    "#428CA6",
+    "#BC4762",
+    "#18283A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#18283A",
+  "tableAccent": "#146C63",
+  "good": "#146C63",
+  "neutral": "#BC8424",
+  "bad": "#BB4054",
+  "minimum": "#DBF1EF",
+  "center": "#39A89D",
+  "maximum": "#102D57",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#18283A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#334960"
+    }
+  }
+}
