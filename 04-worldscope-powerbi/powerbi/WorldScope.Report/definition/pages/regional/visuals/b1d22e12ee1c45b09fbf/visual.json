@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b1d22e12ee1c45b09fbf",
+  "position": {
+    "x": 16,
+    "y": 388,
+    "z": 0,
+    "height": 322,
+    "width": 1248,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCountry"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "DimCountry.region",
+              "nativeQueryRef": "region",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCountry"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "DimCountry.name",
+              "nativeQueryRef": "name",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPopulationWide"
+                    }
+                  },
+                  "Property": "Total Population"
+                }
+              },
+              "queryRef": "FactPopulationWide.Total Population",
+              "nativeQueryRef": "Total Population"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPopulationWide"
+                    }
+                  },
+                  "Property": "Population YoY %"
+                }
+              },
+              "queryRef": "FactPopulationWide.Population YoY %",
+              "nativeQueryRef": "Population YoY %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPopulationWide"
+                    }
+                  },
+                  "Property": "Urban %"
+                }
+              },
+              "queryRef": "FactPopulationWide.Urban %",
+              "nativeQueryRef": "Urban %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactPopulationWide"
+                    }
+                  },
+                  "Property": "Avg Life Expectancy"
+                }
+              },
+              "queryRef": "FactPopulationWide.Avg Life Expectancy",
+              "nativeQueryRef": "Avg Life Expectancy"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Regions and economies in the selected year (urban % and life expectancy are unweighted means)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

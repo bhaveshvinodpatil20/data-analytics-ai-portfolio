@@ -48,14 +48,39 @@ flowchart TD
 
 ## Step-by-step workflow
 
-1. **Fetch and clean.** Run [fetch_data.py](src/fetch_data.py) and [build_model.py](src/build_model.py) to preserve raw responses, separate aggregates and build both fact layouts. Follow [Power Query steps](powerbi_kit/POWER_QUERY_STEPS.md) to validate types before loading. Screenshot placeholder — `images/07-power-query.png`.
-2. **Connect dimensions.** Follow [Data model](powerbi_kit/DATA_MODEL.md) so geography filters both facts and leaves the World benchmark intact. Screenshot placeholder — `images/08-data-model.png`.
-3. **Create measures.** Add the [DAX measures](powerbi_kit/measures.dax) in order to calculate comparisons at the selected year. Screenshot placeholder — `images/09-dax.png`.
-4. **Build Overview.** Compare the map with the ranked bar chart to see where population is concentrated. Screenshot placeholder — `images/01-overview.png`.
-5. **Build Regional Analysis.** Pair the historical area chart with a matrix to identify which economies drive each region's total. Screenshot placeholder — `images/02-regional-analysis.png`.
-6. **Build Country Deep Dive.** Add drill-through and a tooltip to keep country context while checking the World gap. Screenshot placeholders — `images/03-country-deep-dive.png` and `images/06-country-tooltip.png`.
-7. **Build Demographics.** Compare age shares and play the income and longevity scatter to explore differences over time. Screenshot placeholder — `images/04-demographics.png`.
-8. **Build AI Insights.** Inspect drivers and unusual years, check the results against the source series and [export the report](powerbi_kit/PUBLISH_AND_EXPORT.md) for offline review. Screenshot placeholder — `images/05-ai-insights.png`.
+1. **Fetch and clean.** Run [fetch_data.py](src/fetch_data.py) and [build_model.py](src/build_model.py) to preserve raw responses, separate aggregates and build both fact layouts. Follow [Power Query steps](powerbi_kit/POWER_QUERY_STEPS.md) to validate types before loading.
+
+   ![Power Query](images/07-power-query.png)
+
+2. **Connect dimensions.** Follow [Data model](powerbi_kit/DATA_MODEL.md) so geography filters both facts and leaves the World benchmark intact.
+
+   ![Data Model](images/08-data-model.png)
+
+3. **Create measures.** Add the [DAX measures](powerbi_kit/measures.dax) in order to calculate comparisons at the selected year.
+
+   ![DAX measures](images/09-dax.png)
+
+4. **Build Overview.** Compare the map with the ranked bar chart to see where population is concentrated.
+
+   ![Overview](images/01-overview.png)
+
+5. **Build Regional Analysis.** Pair the historical area chart with a matrix to identify which economies drive each region's total.
+
+   ![Regional Analysis](images/02-regional-analysis.png)
+
+6. **Build Country Deep Dive.** Add drill-through and a tooltip to keep country context while checking the World gap.
+
+   ![Country Deep Dive](images/03-country-deep-dive.png)
+   ![Country Tooltip](images/06-country-tooltip.png)
+
+7. **Build Demographics.** Compare age shares and play the income and longevity scatter to explore differences over time.
+
+   ![Demographics](images/04-demographics.png)
+
+8. **Build AI Insights.** Inspect drivers and unusual years, check the results against the source series and [export the report](powerbi_kit/PUBLISH_AND_EXPORT.md) for offline review.
+
+   ![AI Insights](images/05-ai-insights.png)
+
 
 ## Key Insights
 

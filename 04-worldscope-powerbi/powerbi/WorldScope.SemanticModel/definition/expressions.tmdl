@@ -1,0 +1,7 @@
+expression DataFolder = "C:\Users\rp286\data-analytics-ai-portfolio\04-worldscope-powerbi\data\powerbi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c21032e0-9d3b-42fb-aec7-f1737b649977
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

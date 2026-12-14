@@ -1,0 +1,24 @@
+relationship 277db156-d6fa-4c67-a890-df88de592542
+	fromColumn: FactPopulation.country_key
+	toColumn: DimCountry.country_key
+
+relationship 811e4747-43c1-4fb2-9ad4-072d30d10875
+	fromColumn: FactPopulationWide.country_key
+	toColumn: DimCountry.country_key
+
+relationship c86b961e-f921-4325-a93a-636982a10fb4
+	fromColumn: FactPopulation.year
+	toColumn: DimYear.year
+
+relationship 9a51e281-645f-4151-9b1f-27171541be53
+	fromColumn: FactPopulationWide.year
+	toColumn: DimYear.year
+
+relationship 673af6a5-20b9-469d-baf7-1d7e5df2fb11
+	fromColumn: FactPopulation.indicator_code
+	toColumn: DimIndicator.indicator_code
+
+relationship 1fc8baca-f515-4992-9403-77e5666fa94d
+	fromColumn: World.year
+	toColumn: DimYear.year
+

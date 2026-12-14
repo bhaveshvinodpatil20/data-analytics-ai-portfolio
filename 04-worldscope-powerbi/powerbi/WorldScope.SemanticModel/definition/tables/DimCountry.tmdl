@@ -1,0 +1,85 @@
+table DimCountry
+	lineageTag: 6d819766-4b5d-4688-b6a5-4b536f0aab57
+
+	column country_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b0181b5-bcda-46a3-a0eb-cb9740cf72f0
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = User
+
+	column iso3
+		dataType: string
+		lineageTag: 0b24a295-b245-4137-a386-78b20c38704f
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = User
+
+	column name
+		dataType: string
+		lineageTag: 14169ceb-f859-46b6-960c-248b67607e1d
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 10e59e2e-40d7-43f9-936e-dc6682cc45aa
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column income_level
+		dataType: string
+		lineageTag: 31971df2-166b-4a19-ad34-acf40f762137
+		summarizeBy: none
+		sourceColumn: income_level
+
+		annotation SummarizationSetBy = User
+
+	column capital
+		dataType: string
+		lineageTag: 7507a8bf-fcdc-4a0c-8b36-cfc2a8e0dfc6
+		summarizeBy: none
+		sourceColumn: capital
+
+		annotation SummarizationSetBy = User
+
+	column lat
+		dataType: double
+		lineageTag: ba7bda30-824a-44ec-a0d7-774808bd7632
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+	column long
+		dataType: double
+		lineageTag: 3ade5fce-cce0-4550-b1aa-ef24298bc95d
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: long
+
+		annotation SummarizationSetBy = User
+
+	partition DimCountry = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimCountry.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = {{"country_key", Int64.Type}, {"iso3", type text}, {"name", type text}, {"region", type text}, {"income_level", type text}, {"capital", type text}, {"lat", type number}, {"long", type number}},
+				    Typed = Table.TransformColumnTypes(Headers, Types, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "insights",
+  "displayName": "AI Insights",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "67b9b7a2048f42e6af00",
+      "target": "81d9bc5f626f4b67954b",
+      "type": "NoFilter"
+    }
+  ]
+}

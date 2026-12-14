@@ -23,3 +23,7 @@ venv/
 # Local RailConnect reservations
 /03-railconnect-python/data/bookings.json
 /03-railconnect-python/data/bookings.lock
+
+# Power BI project (PBIP) local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

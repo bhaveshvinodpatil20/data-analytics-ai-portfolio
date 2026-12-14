@@ -1,0 +1,124 @@
+table World
+	lineageTag: 703dff1f-6846-4e85-ac88-a0c81ed758ff
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 59db78b7-52fd-49b7-a599-11c8789f9e31
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.TOTL'
+		dataType: double
+		lineageTag: 6c56e4f6-7820-4ea8-bcc8-b197beb72036
+		summarizeBy: sum
+		sourceColumn: SP.POP.TOTL
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.GROW'
+		dataType: double
+		lineageTag: adfeca64-7db1-45a2-ada2-b01a3f509364
+		summarizeBy: sum
+		sourceColumn: SP.POP.GROW
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.LE00.IN'
+		dataType: double
+		lineageTag: 37d6041f-4800-48ad-9881-7d7c08a40391
+		summarizeBy: sum
+		sourceColumn: SP.DYN.LE00.IN
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.TFRT.IN'
+		dataType: double
+		lineageTag: 16bc4f7e-fcf4-46cb-9ad1-95ac8a70a65e
+		summarizeBy: sum
+		sourceColumn: SP.DYN.TFRT.IN
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.URB.TOTL.IN.ZS'
+		dataType: double
+		lineageTag: 41e4588d-2c43-4af2-8884-151d08415e23
+		summarizeBy: sum
+		sourceColumn: SP.URB.TOTL.IN.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.0014.TO.ZS'
+		dataType: double
+		lineageTag: 502329c9-f207-4f4f-bc28-5a854abbde39
+		summarizeBy: sum
+		sourceColumn: SP.POP.0014.TO.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.1564.TO.ZS'
+		dataType: double
+		lineageTag: 2ef0ff77-db81-40d7-b898-ac4d2b923d3f
+		summarizeBy: sum
+		sourceColumn: SP.POP.1564.TO.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.65UP.TO.ZS'
+		dataType: double
+		lineageTag: 8c352d7e-1db0-4595-9ca0-4dc3a668b78c
+		summarizeBy: sum
+		sourceColumn: SP.POP.65UP.TO.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'EN.POP.DNST'
+		dataType: double
+		lineageTag: 64ad666f-97ab-47d8-923c-771ab8f04efe
+		summarizeBy: sum
+		sourceColumn: EN.POP.DNST
+
+		annotation SummarizationSetBy = User
+
+	column 'NY.GDP.PCAP.CD'
+		dataType: double
+		lineageTag: 32cc131c-3d1a-45a9-b58b-4d7b6965c714
+		summarizeBy: sum
+		sourceColumn: NY.GDP.PCAP.CD
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.CBRT.IN'
+		dataType: double
+		lineageTag: d8cf078d-bef9-447c-ae69-2dedb8829047
+		summarizeBy: sum
+		sourceColumn: SP.DYN.CBRT.IN
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.CDRT.IN'
+		dataType: double
+		lineageTag: cca1d4f5-d5a0-4084-bbcc-231b471230a1
+		summarizeBy: sum
+		sourceColumn: SP.DYN.CDRT.IN
+
+		annotation SummarizationSetBy = User
+
+	partition World = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\World.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = {{"year", Int64.Type}},
+				    Metrics = List.Difference(Table.ColumnNames(Headers), {"year"}),
+				    AllTypes = Types & List.Transform(Metrics, each {_, type number}),
+				    Typed = Table.TransformColumnTypes(Headers, AllTypes, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

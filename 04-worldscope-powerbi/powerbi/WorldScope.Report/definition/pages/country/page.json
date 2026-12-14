@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "country",
+  "displayName": "Country Deep Dive",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "e5c569fbd0794fb492d3",
+      "target": "c9b2591733474cb79011",
+      "type": "NoFilter"
+    }
+  ],
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a4cfc03e73ec48cc9739",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCountry"
+              }
+            },
+            "Property": "name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "d6d15f9dbb9149f890bb",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "66ee5ac4e1474db7a8a2",
+        "boundFilter": "a4cfc03e73ec48cc9739",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCountry"
+              }
+            },
+            "Property": "name"
+          }
+        }
+      }
+    ],
+    "acceptsFilterContext": "None"
+  }
+}

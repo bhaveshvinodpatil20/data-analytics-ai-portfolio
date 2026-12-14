@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "WorldScope"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3e21e166-1945-42c0-8d6b-d679acc1c3c1"
+  }
+}

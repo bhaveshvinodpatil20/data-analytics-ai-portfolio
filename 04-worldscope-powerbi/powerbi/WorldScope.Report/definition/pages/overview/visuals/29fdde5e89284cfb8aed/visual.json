@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "29fdde5e89284cfb8aed",
+  "position": {
+    "x": 648,
+    "y": 216,
+    "z": 0,
+    "height": 60,
+    "width": 616,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read: pick a year and region at the top right. Cards and the map show that year; the trend line always shows 1990–2025. Change Top N to resize the ranking.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#334960"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Missing values carried forward up to two years. 2025 life expectancy and fertility use 2024 values. Source: World Bank WDI.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#5B6B7B",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
