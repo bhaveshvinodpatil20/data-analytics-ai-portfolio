@@ -22,7 +22,7 @@ We are Bhavesh Patil and Raj Patil, two students building an end-to-end analytic
 | 2 | SecureBank SQL | Banking | SQL | Joins, CTEs, window functions | Coming soon | [Code](02-securebank-sql/src/) |
 | 3 | RailConnect | Rail transport | Python, pandas | Data cleaning, aggregation | Coming soon | [Code](03-railconnect-python/src/) |
 | 4 | WorldScope Population | Demographics | Power BI | Data modeling, DAX | Coming soon | [Code](04-worldscope-powerbi/src/) |
-| 5 | StayScope | Hospitality | Tableau | Geographic analysis, dashboard filters | Coming soon | [Code](05-stayscope-tableau/src/) |
+| 5 | SwarnaScope Jewellery | Jewellery retail | Tableau, Python | Calculated fields, LOD, dashboards | [Tableau Public](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory) | [Code](05-swarnascope-tableau/src/) |
 | 6 | Smart Retail EDA | Retail | Python, pandas, Plotly | Exploratory analysis, outlier detection | Coming soon | [Code](06-smart-retail-eda/src/) |
 | 7 | IntelliMarket ML | Marketing | Python, scikit-learn | Feature engineering, model evaluation | Coming soon | [Code](07-intellimarket-ml/src/) |
 
@@ -53,7 +53,7 @@ flowchart LR
 ├── 02-securebank-sql/
 ├── 03-railconnect-python/
 ├── 04-worldscope-powerbi/
-├── 05-stayscope-tableau/
+├── 05-swarnascope-tableau/
 ├── 06-smart-retail-eda/
 ├── 07-intellimarket-ml/
 ├── interview-handbook/
