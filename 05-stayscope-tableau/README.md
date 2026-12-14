@@ -1,3 +1,0 @@
-# StayScope
-
-Coming soon.

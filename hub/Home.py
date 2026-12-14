@@ -8,7 +8,7 @@ PROJECTS = [
     ("02-securebank-sql", "pages/2_SecureBank_SQL.py"),
     ("03-railconnect-python", "pages/3_RailConnect.py"),
     ("04-worldscope-powerbi", "pages/4_WorldScope_Population.py"),
-    ("05-stayscope-tableau", None),
+    ("05-swarnascope-tableau", None),
     ("06-smart-retail-eda", "pages/6_Smart_Retail_EDA.py"),
     ("07-intellimarket-ml", None),
 ]

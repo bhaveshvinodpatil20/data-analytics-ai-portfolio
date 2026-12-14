@@ -1,0 +1,10 @@
+step,rows_affected,detail
+load,20607,raw invoice lines read
+drop exact duplicates,204,same invoice line synced twice
+standardise store names,122,case and stray spaces
+parse day-first dates,122,dd-mm-yyyy from old billing terminal
+standardise categories,122,"spelling variants such as Neckless, Payal"
+fix negative weights,122,sign error
+recover missing weights,122,metal_value / rate_per_g
+label missing payment mode,122,"kept as Unknown, not guessed"
+write,20403,clean invoice lines
