@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 63.97590361445782
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 40,
+            "y": 40
+          },
+          "nodeIndex": "DimCountry",
+          "nodeLineageTag": "6d819766-4b5d-4688-b6a5-4b536f0aab57",
+          "size": {
+            "height": 280,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 40,
+            "y": 380
+          },
+          "nodeIndex": "DimIndicator",
+          "nodeLineageTag": "0416820e-8992-4aad-af28-646b6545fe9d",
+          "size": {
+            "height": 176,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 720,
+            "y": 200
+          },
+          "nodeIndex": "DimYear",
+          "nodeLineageTag": "41f61747-1b17-460a-a8e6-c69ed64333eb",
+          "size": {
+            "height": 152,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 380
+          },
+          "nodeIndex": "FactPopulation",
+          "nodeLineageTag": "39f9c6e3-bbaa-4a7a-bdf0-cd2f7ecb331c",
+          "size": {
+            "height": 176,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380,
+            "y": 20
+          },
+          "nodeIndex": "FactPopulationWide",
+          "nodeLineageTag": "68ce3806-d5cf-4bdb-9145-6f6eb3626d58",
+          "size": {
+            "height": 330,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 720,
+            "y": 20
+          },
+          "nodeIndex": "Top N",
+          "nodeLineageTag": "3964c8d0-6775-49c6-a437-649047a9ddf3",
+          "size": {
+            "height": 110,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 720,
+            "y": 400
+          },
+          "nodeIndex": "World",
+          "nodeLineageTag": "703dff1f-6846-4e85-ac88-a0c81ed758ff",
+          "size": {
+            "height": 220,
+            "width": 250
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 83,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

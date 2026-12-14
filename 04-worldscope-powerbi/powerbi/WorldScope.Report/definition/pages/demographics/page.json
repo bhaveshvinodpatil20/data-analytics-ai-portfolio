@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "demographics",
+  "displayName": "Demographics",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "4a3b5c9e85974668a185",
+      "target": "762b38c4ecc54538aa7e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "902f51f6788a44d9b557",
+      "target": "762b38c4ecc54538aa7e",
+      "type": "NoFilter"
+    }
+  ]
+}

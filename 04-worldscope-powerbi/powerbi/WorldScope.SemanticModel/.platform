@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WorldScope"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "806e6276-e5da-4137-9dbd-a7decd82eaff"
+  }
+}

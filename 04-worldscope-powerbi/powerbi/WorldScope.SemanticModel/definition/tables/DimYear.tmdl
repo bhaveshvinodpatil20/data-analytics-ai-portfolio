@@ -1,0 +1,42 @@
+table DimYear
+	lineageTag: 41f61747-1b17-460a-a8e6-c69ed64333eb
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: a2dd0454-a68e-476a-aa29-d119a33af758
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column decade
+		dataType: int64
+		formatString: 0
+		lineageTag: 2658dd38-9759-45b2-b6c1-5abadca5fc00
+		summarizeBy: none
+		sourceColumn: decade
+
+		annotation SummarizationSetBy = User
+
+	column is_latest
+		dataType: boolean
+		lineageTag: 206e22b8-6730-4918-8793-5fca95b74986
+		summarizeBy: none
+		sourceColumn: is_latest
+
+		annotation SummarizationSetBy = User
+
+	partition DimYear = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimYear.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = {{"year", Int64.Type}, {"decade", Int64.Type}, {"is_latest", type logical}},
+				    Typed = Table.TransformColumnTypes(Headers, Types, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

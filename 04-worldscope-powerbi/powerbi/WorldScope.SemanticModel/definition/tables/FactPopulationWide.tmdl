@@ -1,0 +1,310 @@
+table FactPopulationWide
+	lineageTag: 68ce3806-d5cf-4bdb-9145-6f6eb3626d58
+
+	measure 'Selected Year' =
+			// Use the last visible year for cards with several years.
+			SELECTEDVALUE(DimYear[year], MAX(DimYear[year]))
+		formatString: 0
+		lineageTag: 144820a1-0dfd-4cbd-8016-da163eafae59
+
+	measure 'Total Population' =
+			// Count each economy once at the end of the selection.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(SUM(FactPopulationWide[SP.POP.TOTL]), DimYear[year] = y)
+		formatString: #,0
+		lineageTag: 933c0cd6-c82b-48b9-a929-02d05f5a9de2
+
+	measure 'World Population' =
+			// Only the year should affect the benchmark.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(MAX('World'[SP.POP.TOTL]), DimYear[year] = y)
+		formatString: #,0
+		lineageTag: 046d9bb2-e6ea-4a51-ba50-9195f85ef5ea
+
+	measure 'Previous Population' =
+			// Clear decade and year filters to reach earlier rows.
+			VAR y = [Selected Year] - 1
+			RETURN CALCULATE([Total Population], FILTER(ALL(DimYear), DimYear[year] = y))
+		formatString: #,0
+		lineageTag: 3fc80f86-16db-4805-97ed-2f24919e49f5
+
+	measure 'Population 10 Years Ago' =
+			// Clear decade and year filters to reach earlier rows.
+			VAR y = [Selected Year] - 10
+			RETURN CALCULATE([Total Population], FILTER(ALL(DimYear), DimYear[year] = y))
+		formatString: #,0
+		lineageTag: 9828a390-d8b0-4495-9bb9-30c8c7b89347
+
+	measure 'Population YoY %' =
+			// Leave the first year blank.
+			VAR priorPop = [Previous Population]
+			RETURN DIVIDE([Total Population] - priorPop, priorPop)
+		formatString: 0.00%
+		lineageTag: 3d34b8b1-f7ab-44f1-aa7a-5011e0c0b712
+
+	measure 'CAGR 1990-latest' =
+			// Keep geography but use the full time span.
+			VAR y = MAXX(ALL(DimYear), DimYear[year])
+			VAR startPop = CALCULATE([Total Population], REMOVEFILTERS(DimYear), DimYear[year] = 1990)
+			VAR endPop = CALCULATE([Total Population], REMOVEFILTERS(DimYear), DimYear[year] = y)
+			RETURN IF(startPop > 0 && endPop > 0 && y > 1990, POWER(endPop / startPop, 1 / (y - 1990)) - 1)
+		formatString: 0.00%
+		lineageTag: f1992a40-7af1-4941-967f-f30a27bdb9a6
+
+	measure 'Population Share of World %' =
+			// Use the published denominator.
+			DIVIDE([Total Population], [World Population])
+		formatString: 0.00%
+		lineageTag: cf173621-b20d-44d5-bda8-f3dabcafc64f
+
+	measure 'Country Rank' =
+			// Compare names inside the current slicer selection.
+			IF(ISINSCOPE(DimCountry[name]), RANKX(ALLSELECTED(DimCountry[name]), [Total Population], , DESC, DENSE))
+		formatString: #,0
+		lineageTag: bea3374c-165a-49cb-be7b-f5626f7d5e48
+
+	measure 'Top N Filter' =
+			// Include ties at the cutoff.
+			VAR n = SELECTEDVALUE('Top N'[N], 10)
+			RETURN IF(NOT ISBLANK([Country Rank]) && [Country Rank] <= n, 1, 0)
+		formatString: 0
+		lineageTag: af817d12-d8c1-466f-ae93-9bffef3757ce
+
+	measure 'Avg Life Expectancy' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.DYN.LE00.IN]), DimYear[year] = y)
+		formatString: #,0.00
+		lineageTag: 1ccc9d83-1f5f-4c93-9a27-bb710434a757
+
+	measure 'Fertility Rate' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.DYN.TFRT.IN]), DimYear[year] = y)
+		formatString: #,0.00
+		lineageTag: 01f26213-37f2-407a-81d8-470fcf243556
+
+	measure 'Urban %' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.URB.TOTL.IN.ZS]), DimYear[year] = y) / 100
+		formatString: 0.00%
+		lineageTag: 1dcc6427-c721-468c-a441-5f130648cbac
+
+	measure 'Children %' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.0014.TO.ZS]), DimYear[year] = y) / 100
+		formatString: 0.00%
+		lineageTag: 7dd33923-792f-4494-81b5-7faf0c8b380c
+
+	measure 'Working Age %' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.1564.TO.ZS]), DimYear[year] = y) / 100
+		formatString: 0.00%
+		lineageTag: 7342a314-228f-4bb0-8963-f48bbe1268cc
+
+	measure 'Seniors %' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.65UP.TO.ZS]), DimYear[year] = y) / 100
+		formatString: 0.00%
+		lineageTag: 02084bd4-3153-4f5c-9bca-460f8fb70152
+
+	measure 'GDP per Person' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[NY.GDP.PCAP.CD]), DimYear[year] = y)
+		formatString: #,0
+		lineageTag: 673aeeeb-1903-4a3c-915a-60a9cd6c88f8
+
+	measure 'Annual Growth %' =
+			// Equal weight for reporting economies in this year.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(AVERAGE(FactPopulationWide[SP.POP.GROW]), DimYear[year] = y) / 100
+		formatString: 0.00%
+		lineageTag: 8bdaee60-90a7-41b0-8809-5a374e7f90e4
+
+	measure 'Dependency Ratio' =
+			// Dependents per 100 working-age people.
+			100 * DIVIDE([Children %] + [Seniors %], [Working Age %])
+		formatString: #,0.00
+		lineageTag: fcff1b15-925b-4711-be83-43c47fc32e40
+
+	measure 'Median-age proxy' =
+			// Interpolate within a uniform age band. Use only for one economy.
+			VAR kids = [Children %]
+			VAR workers = [Working Age %]
+			RETURN IF(HASONEVALUE(DimCountry[iso3]) && NOT ISBLANK(kids) && workers > 0,
+			    SWITCH(TRUE(), kids >= 0.5, 15 * DIVIDE(0.5, kids),
+			        kids + workers >= 0.5, 15 + 50 * DIVIDE(0.5 - kids, workers), BLANK()))
+		formatString: #,0.00
+		lineageTag: 7531bcd3-c2aa-4ff6-985f-83372642581a
+
+	measure 'Growth Category' =
+			// Classify the published annual rate.
+			VAR g = [Annual Growth %]
+			RETURN SWITCH(TRUE(), ISBLANK(g), "Unavailable", g < 0, "Shrinking", g < 0.01, "Below 1%", "At least 1%")
+		lineageTag: fc759e3a-b1c9-4998-88d8-be1a70446d1a
+
+	measure 'World Life Expectancy' =
+			// Benchmark in years.
+			VAR y = [Selected Year]
+			RETURN CALCULATE(MAX('World'[SP.DYN.LE00.IN]), DimYear[year] = y)
+		formatString: #,0.00
+		lineageTag: b90d1ae8-9133-45a5-ab40-c0cca90aee8c
+
+	measure 'Gap vs World' =
+			// Positive means longer life expectancy.
+			IF(NOT ISBLANK([Avg Life Expectancy]) && NOT ISBLANK([World Life Expectancy]), [Avg Life Expectancy] - [World Life Expectancy])
+		formatString: #,0.00
+		lineageTag: 8122eb6c-014b-4bc8-b9ee-bbd9d758f2b0
+
+	measure 'Overview Title' =
+			// Follow the snapshot slicer.
+			"Population by economy | " & FORMAT([Selected Year], "0")
+		lineageTag: e3b4bd84-f40d-4573-afdd-19ec0dbc40b7
+
+	measure 'Country Title' =
+			// Show the drill-through context.
+			SELECTEDVALUE(DimCountry[name], "Selected economies") & " | " & FORMAT([Selected Year], "0")
+		lineageTag: 65bdb5ba-079a-496f-bac4-3ddb8cab56f5
+
+	measure 'Indicator Value' =
+			// Avoid mixing units in the long table.
+			IF(HASONEVALUE(DimIndicator[indicator_code]) && HASONEVALUE(DimCountry[iso3]) && HASONEVALUE(DimYear[year]), MAX(FactPopulation[value]))
+		formatString: #,0.00
+		lineageTag: 26a59cfc-12be-4cfa-af18-ade1878c121d
+
+	column country_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7a6fcdb8-6b56-4373-b9a4-90f9a929e687
+		summarizeBy: none
+		sourceColumn: country_key
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32b1bae7-694b-4551-9a1c-0c558aa9b50f
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.TOTL'
+		dataType: double
+		lineageTag: 792aae8c-1d7f-4563-adc8-ea7a4e15d530
+		summarizeBy: sum
+		sourceColumn: SP.POP.TOTL
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.GROW'
+		dataType: double
+		lineageTag: 7d52afaa-9e6c-46f9-94c3-ac292a95b63f
+		summarizeBy: sum
+		sourceColumn: SP.POP.GROW
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.LE00.IN'
+		dataType: double
+		lineageTag: 03070826-ff04-4702-9ecf-634c7b604204
+		summarizeBy: sum
+		sourceColumn: SP.DYN.LE00.IN
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.TFRT.IN'
+		dataType: double
+		lineageTag: 8cbe24d1-c022-4a19-ac3a-91ecfa1d24b7
+		summarizeBy: sum
+		sourceColumn: SP.DYN.TFRT.IN
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.URB.TOTL.IN.ZS'
+		dataType: double
+		lineageTag: 134816ec-f000-4c6a-9855-b617946a575d
+		summarizeBy: sum
+		sourceColumn: SP.URB.TOTL.IN.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.0014.TO.ZS'
+		dataType: double
+		lineageTag: 2f518865-e74b-40a0-a30a-e3fab456807f
+		summarizeBy: sum
+		sourceColumn: SP.POP.0014.TO.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.1564.TO.ZS'
+		dataType: double
+		lineageTag: 76157637-fa48-4568-94e3-4307ddf97e05
+		summarizeBy: sum
+		sourceColumn: SP.POP.1564.TO.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.POP.65UP.TO.ZS'
+		dataType: double
+		lineageTag: 8cb92b69-8856-466f-a8a1-7785bbce94ed
+		summarizeBy: sum
+		sourceColumn: SP.POP.65UP.TO.ZS
+
+		annotation SummarizationSetBy = User
+
+	column 'EN.POP.DNST'
+		dataType: double
+		lineageTag: 52078841-c4fd-4e5c-a9da-466f6ae037fb
+		summarizeBy: sum
+		sourceColumn: EN.POP.DNST
+
+		annotation SummarizationSetBy = User
+
+	column 'NY.GDP.PCAP.CD'
+		dataType: double
+		lineageTag: da11d6cd-16dd-4b97-a22d-f50e0345b522
+		summarizeBy: sum
+		sourceColumn: NY.GDP.PCAP.CD
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.CBRT.IN'
+		dataType: double
+		lineageTag: f5e6272a-ac88-4bb8-bdfa-5f02849b7836
+		summarizeBy: sum
+		sourceColumn: SP.DYN.CBRT.IN
+
+		annotation SummarizationSetBy = User
+
+	column 'SP.DYN.CDRT.IN'
+		dataType: double
+		lineageTag: ffe9117b-5ec8-44b6-a35d-701e28a4d348
+		summarizeBy: sum
+		sourceColumn: SP.DYN.CDRT.IN
+
+		annotation SummarizationSetBy = User
+
+	partition FactPopulationWide = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactPopulationWide.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Types = {{"country_key", Int64.Type}, {"year", Int64.Type}},
+				    Metrics = List.Difference(Table.ColumnNames(Headers), {"country_key", "year"}),
+				    AllTypes = Types & List.Transform(Metrics, each {_, type number}),
+				    Typed = Table.TransformColumnTypes(Headers, AllTypes, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

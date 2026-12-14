@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "579a8347881141d5aa03",
+  "position": {
+    "x": 16,
+    "y": 448,
+    "z": 0,
+    "height": 262,
+    "width": 1248,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key insights",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#146C63"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• World population rose from 5.299 bn (1990) to 8.215 bn (2025); annual growth slowed from 1.74% to 0.91%.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#334960"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• India had 1,463,865,525 people in 2025, about 57.3 million more than China.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#334960"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• The United Arab Emirates had the highest 2025 growth rate (4.68%); population declined in 49 economies.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#334960"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Thailand recorded the largest urban-share gain from 2015 to 2025 (+15.85 percentage points).",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#334960"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• The world share aged 65+ rose from 6.07% to 10.40% — demand is shifting from schools toward care.",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#334960"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "A straight-line fit to 2016–2025 reaches 8.59 bn in 2030; this is an illustration, not an official forecast. Associations are exploratory.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5B6B7B",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
