@@ -1,6 +1,7 @@
 # IntelliMarket AI — Integrated Machine Learning Business Intelligence Platform
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-orange) ![Streamlit](https://img.shields.io/badge/Streamlit-1.45.1-red)
+[![IntelliMarket Live Demo](https://img.shields.io/badge/IntelliMarket-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://intellimarket-ml.streamlit.app/)
 
 ## Business Problem
 
@@ -180,7 +181,9 @@ docker run --rm -p 8502:8501 intellimarket
 
 ## Live Demo
 
-[Open Streamlit locally](http://localhost:8501) when the default port is free. If another app is running, use the URL printed in the terminal.
+[Open IntelliMarket AI on Streamlit](https://intellimarket-ml.streamlit.app/)
+
+To run it locally, start Streamlit and open the URL printed in the terminal.
 
 ## Skills demonstrated
 
