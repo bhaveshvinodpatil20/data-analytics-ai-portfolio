@@ -321,7 +321,7 @@ The [interview handbook](interview-handbook/README.md) turns the portfolio into 
 | --- | --- | --- |
 | Role | Co-author | Co-author |
 | GitHub | [@bhaveshvinodpatil20](https://github.com/bhaveshvinodpatil20) | [@rajpatil1390](https://github.com/rajpatil1390) |
-| LinkedIn | — | [Raj Patil](https://linkedin.com/in/raj-patil-223172290) |
+| LinkedIn | [Bhavesh Patil](https://www.linkedin.com/in/bhavesh-patil-436a5a392) | [Raj Patil](https://linkedin.com/in/raj-patil-223172290) |
 
 Both authors worked across the portfolio through reviewed pull requests.
 
