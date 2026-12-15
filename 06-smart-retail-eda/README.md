@@ -5,6 +5,12 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-D8394C)
 ![Parquet](https://img.shields.io/badge/Apache-Parquet-546E7A)
 
+> Exploratory analysis of 39,130 omnichannel retail orders: revenue drivers, festive promotions, delivery delays and returns.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/Smart_Retail_EDA)** · [Notebook](notebooks/smart_retail_eda.ipynb) · [HTML report](reports/smart_retail_eda.html) · [Interview notes](../interview-handbook/README.md#6-smart-retail--python-eda)
+
+![Interactive EDA in the Analytics Hub](images/hub_dashboard.png)
+
 ## Business Problem
 
 An Indian electronics, fashion and home retailer sells through its website, stores and app. The merchandising team needs to know where revenue comes from, how festive promotions affect demand and which delivery delays coincide with returns. The retention team needs to identify repeat buyers and create customer features it can reuse in Project 07.
@@ -147,7 +153,7 @@ Read the [executed notebook](notebooks/smart_retail_eda.ipynb) on GitHub or down
 
 ## Live Demo
 
-[Open Smart Retail in the local Analytics Hub](http://localhost:8501/Smart_Retail_EDA) after starting Streamlit.
+Open the [Smart Retail EDA page](https://data-analytics-ai-portfolio.streamlit.app/Smart_Retail_EDA) in the hosted Analytics Hub. To run it on your own machine, follow **How to run locally** and open the URL Streamlit prints.
 
 ## Skills demonstrated
 
@@ -165,16 +171,7 @@ Read the [executed notebook](notebooks/smart_retail_eda.ipynb) on GitHub or down
 
 ## Interview Questions
 
-1. **When would you use median over mean?** Use median to describe a typical value in a skewed distribution. A small number of expensive orders can pull the mean upward.
-2. **What is positive skewness?** The distribution has a longer right tail. In this dataset, premium items extend the price tail.
-3. **How does the IQR method flag outliers?** Subtract Q1 from Q3, multiply by 1.5 and place fences below Q1 and above Q3. Treat flagged observations as candidates for review.
-4. **Why might Z-score and IQR disagree?** Z-score uses the mean and standard deviation, which can shift substantially with large values. The quartiles used by IQR are more resistant to extremes.
-5. **What does a p-value mean?** Under the null hypothesis and test assumptions, it is the probability of observing a test statistic as extreme as, or more extreme than, the one obtained.
-6. **How do Type I and Type II errors differ?** A Type I error rejects a true null. A Type II error fails to reject a false null.
-7. **When would you choose Spearman over Pearson?** Choose Spearman for a rank-based view of a monotonic relationship. Pearson measures linear association in the observed values.
-8. **When is a chi-square test of independence appropriate?** Use it for two categorical variables with independent observations and adequate expected counts in the contingency table.
-9. **What can a significant ANOVA tell you?** At least one group mean differs. Follow-up comparisons can identify which groups differ and account for multiple testing.
-10. **How do you avoid target leakage in churn?** Compute each feature using data available before a fixed cutoff and construct the outcome from a later fully observed window.
+This project's interview questions and answers are in the [interview handbook](../interview-handbook/README.md#6-smart-retail--python-eda).
 
 ## Authors
 

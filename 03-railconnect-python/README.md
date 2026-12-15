@@ -4,6 +4,12 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-D8394C)
 ![pytest](https://img.shields.io/badge/pytest-8.3-0A9EDC)
 
+> A Python railway reservation system with train search, booking, PNR status and cancellation, plus an analysis of 6,000 bookings.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/RailConnect)** · [Source code](src/railconnect/) · [Tests](tests/) · [Interview notes](../interview-handbook/README.md#3-railconnect--python)
+
+![Booking analytics](images/hub_analytics.png)
+
 ## Business Problem
 
 A passenger needs to find a direct service, see whether a seat is available for the part of the route they plan to travel, and check their PNR after a cancellation moves the queue. This portfolio simulation builds that workflow from a simple fare calculator and uses a separate booking history to examine demand and waitlists.
@@ -137,6 +143,13 @@ flowchart TD
 
 The refund is 100% for WL, 90% for RAC, and 80% for CNF before the boarding day or 50% on that day. Refunds round down to whole rupees. Past journeys are closed to cancellations.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Book a ticket](images/hub_booking.png) | ![Search direct trains](images/hub_search.png) |
+| *Book a ticket* | *Search direct trains* |
+
 ## Key Insights
 
 - Chair Car (CC) accounted for 2,084 of 6,000 bookings (34.7%), followed by 3A with 1,225 (20.4%).
@@ -164,7 +177,7 @@ For the learning scripts, run `.venv\Scripts\python.exe 03-railconnect-python/le
 
 ## Live Demo
 
-[Open RailConnect in the local Analytics Hub](http://localhost:8501/RailConnect) after starting Streamlit. The portfolio currently has a local demo link.
+Open the [RailConnect page](https://data-analytics-ai-portfolio.streamlit.app/RailConnect) in the hosted Analytics Hub. To run it on your own machine, follow **How to run locally** and open the URL Streamlit prints.
 
 ## Skills demonstrated
 
@@ -182,16 +195,7 @@ For the learning scripts, run `.venv\Scripts\python.exe 03-railconnect-python/le
 
 ## Interview Questions
 
-1. **What are the four OOP pillars?** Encapsulation groups state and behavior, abstraction presents a focused interface, inheritance shares behavior across related classes, and polymorphism lets subclasses respond differently through the same interface.
-2. **When would you use a list or a tuple?** Use a list for a collection that changes, such as a growing set of results. Use a tuple for a fixed record or an immutable sequence.
-3. **How do dictionaries and sets differ?** A dictionary maps keys to values, as the station index does. A set keeps unique values and supports efficient membership checks.
-4. **When do `except`, `else` and `finally` run?** `except` handles matching exceptions, `else` runs on successful completion of the try block, and `finally` runs when leaving it.
-5. **Why use `re.fullmatch` for PNRs?** It requires the entire string to conform to the ten-digit pattern, including its final character.
-6. **What does a generator do?** It yields values on demand and resumes from its last position. The CLI can pass a generator of table rows to its formatter.
-7. **What are `*args` and `**kwargs`?** They collect extra positional arguments into a tuple and extra keyword arguments into a dictionary, as the stage 4 quote function demonstrates.
-8. **What does a context manager do?** It manages setup and cleanup around a block. Opening a CSV with `with` closes the file when the block ends, including on errors.
-9. **Why use `Decimal` for fares?** It represents the decimal rates exactly and lets the fare rule specify how to round halves.
-10. **How would you test FIFO promotion?** Fill confirmed and RAC capacity, create multiple waitlisted bookings, cancel a confirmed ticket and assert that the earliest eligible passengers move up in order.
+This project's interview questions and answers are in the [interview handbook](../interview-handbook/README.md#3-railconnect--python).
 
 ## Authors
 

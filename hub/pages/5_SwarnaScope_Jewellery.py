@@ -34,10 +34,11 @@ st.caption("Simulated data, January 2024 to December 2025. The chain is fictiona
            f"[Open the Tableau Public dashboards]({TABLEAU})")
 
 sales, stock = load()
-left, middle, right = st.columns(3)
-years = left.multiselect("Year", sorted(sales["year"].unique()), default=sorted(sales["year"].unique()))
-stores = middle.multiselect("Store", sorted(sales["store_name"].unique()), default=sorted(sales["store_name"].unique()))
-metals = right.multiselect("Metal", sorted(sales["metal_group"].unique()), default=sorted(sales["metal_group"].unique()))
+with st.sidebar:
+    st.header("Filters")
+    years = st.multiselect("Year", sorted(sales["year"].unique()), default=sorted(sales["year"].unique()))
+    stores = st.multiselect("Store", sorted(sales["store_name"].unique()), default=sorted(sales["store_name"].unique()))
+    metals = st.multiselect("Metal", sorted(sales["metal_group"].unique()), default=sorted(sales["metal_group"].unique()))
 view = sales[sales["year"].isin(years) & sales["store_name"].isin(stores) & sales["metal_group"].isin(metals)]
 if view.empty:
     st.info("No invoice lines match these filters.")
@@ -45,8 +46,8 @@ if view.empty:
 
 net, profit, invoices = view["taxable_value"].sum(), view["gross_profit"].sum(), view["invoice_id"].nunique()
 cards = st.columns(5)
-cards[0].metric("Net sales", f"₹{net / 1e7:,.2f} Cr", border=True)
-cards[1].metric("Gross profit", f"₹{profit / 1e7:,.2f} Cr", border=True)
+cards[0].metric("Net sales", f"₹{net / 1e7:,.1f} Cr", border=True)
+cards[1].metric("Gross profit", f"₹{profit / 1e7:,.1f} Cr", border=True)
 cards[2].metric("Margin", f"{profit / net:.2%}", border=True)
 cards[3].metric("Invoices", f"{invoices:,}", border=True)
 cards[4].metric("Avg ticket", f"₹{net / invoices / 1e5:,.2f} L", border=True)

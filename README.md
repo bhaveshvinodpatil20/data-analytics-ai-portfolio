@@ -12,21 +12,25 @@ Seven projects that turn Indian business and public data into reports, dashboard
 [![IntelliMarket Live Demo](https://img.shields.io/badge/IntelliMarket-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://intellimarket-ml.streamlit.app/)
 [![SwarnaScope on Tableau Public](https://img.shields.io/badge/SwarnaScope-Tableau%20Public-155A83?logo=tableau&logoColor=white)](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory)
 
+**[Open the live Analytics Hub](https://data-analytics-ai-portfolio.streamlit.app)** · [Interview handbook](interview-handbook/README.md) · [SwarnaScope on Tableau Public](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory)
+
+![Analytics Hub home page](docs/images/analytics_hub_home.png)
+
 ## About
 
 We are Bhavesh Patil and Raj Patil, two students building an end-to-end analytics portfolio. The projects show how we frame business questions, prepare data, analyze results, and communicate findings through spreadsheets, SQL, dashboards, and machine learning.
 
 ## Projects
 
-| # | Project | Domain | Tools | Concepts | Output | Code |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | DMart Retail | Retail | Excel | PivotTables, KPI dashboards | [Dashboard PDF](01-dmart-retail-excel/DMart_Retail_Dashboard.pdf) | [Code](01-dmart-retail-excel/src/) |
-| 2 | SecureBank SQL | Banking | SQL | Joins, CTEs, window functions | [Query results](02-securebank-sql/images/) | [Code](02-securebank-sql/src/) |
-| 3 | RailConnect | Rail transport | Python, pandas | Data cleaning, aggregation | [Booking analysis](03-railconnect-python/README.md#key-insights) | [Code](03-railconnect-python/src/) |
-| 4 | WorldScope Population | Demographics | Power BI | Data modeling, DAX | [Dashboard PDF](04-worldscope-powerbi/images/WorldScope_dashboard.pdf) | [Code](04-worldscope-powerbi/src/) |
-| 5 | SwarnaScope Jewellery | Jewellery retail | Tableau, Python | Calculated fields, LOD, dashboards | [Tableau Public](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory) | [Code](05-swarnascope-tableau/src/) |
-| 6 | Smart Retail EDA | Retail | Python, pandas, Plotly | Exploratory analysis, outlier detection | [EDA report](06-smart-retail-eda/reports/smart_retail_eda.html) | [Code](06-smart-retail-eda/src/) |
-| 7 | IntelliMarket ML | Marketing | Python, scikit-learn | Feature engineering, model evaluation | [Live Demo](https://intellimarket-ml.streamlit.app/) | [Code](07-intellimarket-ml/src/) |
+| # | Project | Domain | Tools | Concepts | Demo | Output | Code |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | DMart Retail | Retail | Excel | PivotTables, KPI dashboards | [Open](https://data-analytics-ai-portfolio.streamlit.app/DMart_Retail) | [Dashboard PDF](01-dmart-retail-excel/DMart_Retail_Dashboard.pdf) | [Code](01-dmart-retail-excel/src/) |
+| 2 | SecureBank SQL | Banking | SQL | Joins, CTEs, window functions | [Open](https://data-analytics-ai-portfolio.streamlit.app/SecureBank_SQL) | [Query results](02-securebank-sql/images/) | [Code](02-securebank-sql/src/) |
+| 3 | RailConnect | Rail transport | Python, pandas | Data cleaning, aggregation | [Open](https://data-analytics-ai-portfolio.streamlit.app/RailConnect) | [Booking analysis](03-railconnect-python/README.md#key-insights) | [Code](03-railconnect-python/src/) |
+| 4 | WorldScope Population | Demographics | Power BI | Data modeling, DAX | [Open](https://data-analytics-ai-portfolio.streamlit.app/WorldScope_Population) | [Dashboard PDF](04-worldscope-powerbi/images/WorldScope_dashboard.pdf) | [Code](04-worldscope-powerbi/src/) |
+| 5 | SwarnaScope Jewellery | Jewellery retail | Tableau, Python | Calculated fields, LOD, dashboards | [Open](https://data-analytics-ai-portfolio.streamlit.app/SwarnaScope_Jewellery) | [Tableau Public](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory) | [Code](05-swarnascope-tableau/src/) |
+| 6 | Smart Retail EDA | Retail | Python, pandas, Plotly | Exploratory analysis, outlier detection | [Open](https://data-analytics-ai-portfolio.streamlit.app/Smart_Retail_EDA) | [EDA report](06-smart-retail-eda/reports/smart_retail_eda.html) | [Code](06-smart-retail-eda/src/) |
+| 7 | IntelliMarket ML | Marketing | Python, scikit-learn | Feature engineering, model evaluation | [Open](https://data-analytics-ai-portfolio.streamlit.app/IntelliMarket_AI) | [Live app](https://intellimarket-ml.streamlit.app/) | [Code](07-intellimarket-ml/src/) |
 
 ## Learning Journey
 

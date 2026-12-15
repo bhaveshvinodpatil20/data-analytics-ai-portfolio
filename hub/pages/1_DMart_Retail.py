@@ -2,7 +2,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from utils import footer, kpi_card, load_project_module, page_header
+from utils import footer, inr_short, kpi_card, load_project_module, page_header
 
 
 project = load_project_module("01-dmart-retail-excel")
@@ -90,8 +90,8 @@ if visible.empty:
 
 summary = project.metrics(visible)
 for column, (label, value) in zip(st.columns(5), [
-    ("Total Revenue", currency(summary["revenue"])),
-    ("Profit", currency(summary["profit"])),
+    ("Total Revenue", inr_short(summary["revenue"])),
+    ("Profit", inr_short(summary["profit"])),
     ("Margin", percent(summary["margin"])),
     ("Orders", f'{summary["orders"]:,}'),
     ("AOV", currency(summary["aov"])),

@@ -4,6 +4,12 @@
 ![SQLite](https://img.shields.io/badge/SQLite-003B57)
 ![Streamlit](https://img.shields.io/badge/Streamlit-D8394C)
 
+> A MySQL and SQLite banking database with 40,000 ledger postings, reporting queries and explainable fraud-scoring rules.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/SecureBank_SQL)** · [SQL scripts](sql/) · [MySQL run guide](MYSQL_RUN_GUIDE.md) · [Interview notes](../interview-handbook/README.md#2-securebank--sql)
+
+![Query explorer in the Analytics Hub](images/hub_query_explorer.png)
+
 ## Business Problem
 
 Banking teams need a consistent ledger for account statements and branch reporting. Risk analysts also need to explain why a posting deserves review. SecureBank models those workflows for a sample Indian banking network and lets analysts inspect the SQL behind each result.
@@ -94,6 +100,17 @@ sequenceDiagram
 
    *Screenshot placeholder for the Query Explorer and result table.*
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Database schema](images/01_database_schema.png) | ![Fraud risk scoring](images/06_fraud_risk_scoring.png) |
+| *Database schema* | *Fraud risk scoring* |
+| ![Running balance with a window function](images/05_running_balance.png) | ![Monthly debit summary](images/04_monthly_debit_summary.png) |
+| *Running balance with a window function* | *Monthly debit summary* |
+| ![Query plan using an index](images/07_explain_with_index.png) | ![Account statement procedure](images/09_account_statement.png) |
+| *Query plan using an index* | *Account statement procedure* |
+
 ## Key Insights
 
 - The rules flagged **12 of 40,000 postings** across **5 accounts**. Nine postings scored 3, and one scored 4.
@@ -116,7 +133,7 @@ The Hub builds `data/securebank.db` when it is missing. Run the script explicitl
 
 ## Live Demo
 
-[Open the local Analytics Hub](http://localhost:8501) once Streamlit starts and choose **SecureBank SQL**. Hosted demo coming soon.
+Open the [SecureBank SQL page](https://data-analytics-ai-portfolio.streamlit.app/SecureBank_SQL) in the hosted Analytics Hub. To run it on your own machine, follow **How to run locally** and open the URL Streamlit prints.
 
 ## Skills demonstrated
 
@@ -132,16 +149,7 @@ The data grain changes how I count activity. Both entries belong in the ledger, 
 
 ## Interview Questions
 
-1. **What is the ledger grain?** One posting for one account. A transfer has two postings with a shared reference.
-2. **Why keep a foreign key on the counterparty?** It validates the recipient or sender account for the opposite transfer leg. It is optional for non-transfer postings.
-3. **When would you use LEFT JOIN?** When you need every account or branch on the left even if it has no matching card or employee.
-4. **How does HAVING differ from WHERE?** WHERE filters input rows. HAVING filters aggregate results after grouping.
-5. **How do RANK and DENSE_RANK handle ties?** They both give tied values the same rank. RANK skips positions after ties, while DENSE_RANK continues without gaps.
-6. **How do you reconstruct the balance after a posting?** Add the cumulative signed amount to the opening balance. Use timestamp and transaction ID to order ties consistently.
-7. **Why can a composite index help a statement?** The account equality narrows the index, and the time range reads a contiguous set of that account's postings.
-8. **Where is a recursive CTE useful here?** It creates a 12-month calendar so an account activity report can show months with zero postings.
-9. **Why put both transfer legs in one database transaction?** A failure can roll back both balance changes and both ledger postings.
-10. **Why combine fraud rules into a score?** It gives reviewers a consistent way to prioritize overlapping signals while preserving which rules fired.
+This project's interview questions and answers are in the [interview handbook](../interview-handbook/README.md#2-securebank--sql).
 
 ## Authors
 
