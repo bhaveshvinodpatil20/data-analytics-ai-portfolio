@@ -8,15 +8,15 @@ PROJECTS = [
     ("02-securebank-sql", "pages/2_SecureBank_SQL.py"),
     ("03-railconnect-python", "pages/3_RailConnect.py"),
     ("04-worldscope-powerbi", "pages/4_WorldScope_Population.py"),
-    ("05-swarnascope-tableau", None),
+    ("05-swarnascope-tableau", "pages/5_SwarnaScope_Jewellery.py"),
     ("06-smart-retail-eda", "pages/6_Smart_Retail_EDA.py"),
-    ("07-intellimarket-ml", None),
+    ("07-intellimarket-ml", "pages/7_IntelliMarket_AI.py"),
 ]
 
 st.set_page_config(page_title="Analytics Hub", layout="wide")
 page_header(
     "Analytics Hub",
-    "Explore seven projects across Indian retail, banking, rail, hospitality, and more.",
+    "Explore seven projects across Indian retail, banking, rail, demographics, jewellery and marketing.",
 )
 
 columns = st.columns(2)
