@@ -2,6 +2,12 @@
 
 ![Power BI](https://img.shields.io/badge/Power_BI-Desktop-F2C811) ![Python](https://img.shields.io/badge/Python-3.11-31599C) ![World Bank](https://img.shields.io/badge/World_Bank-1990–2025-146C63) ![Streamlit](https://img.shields.io/badge/Streamlit-Plotly-BC4762)
 
+> A Power BI and Streamlit dashboard of World Bank population data for 217 economies from 1990 to 2025.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/WorldScope_Population)** · [Power BI file](WorldScope.pbix) · [Dashboard PDF](images/WorldScope_dashboard.pdf) · [Interview notes](../interview-handbook/README.md#4-worldscope--power-bi)
+
+![Power BI overview page](images/01-overview.png)
+
 ## Business Problem
 
 Where is demand for schools, housing and care likely to change? A planner can compare population size with growth, urbanisation and age structure, then inspect one economy against the world benchmark. The web dashboard is ready to explore. The [Power BI build guide](powerbi_kit/DASHBOARD_BUILD_GUIDE.md) supports a manual Desktop build.
@@ -82,6 +88,13 @@ flowchart TD
    ![AI Insights](images/05-ai-insights.png)
 
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Interactive version in the Analytics Hub](images/hub_dashboard.png) |  |
+| *Interactive version in the Analytics Hub* |  |
+
 ## Key Insights
 
 - World population rose from 5.299 billion in 1990 to 8.215 billion in 2025. Annual growth slowed from 1.74% to 0.91%.
@@ -105,7 +118,7 @@ Select WorldScope in the hub. The browser may need internet access for Plotly ma
 
 ## Live Demo
 
-[Open WorldScope locally](http://localhost:8501/WorldScope_Population) after starting Streamlit on the default port. A public deployment is pending.
+Open the [WorldScope Population page](https://data-analytics-ai-portfolio.streamlit.app/WorldScope_Population) in the hosted Analytics Hub. To run it on your own machine, follow **How to run locally** and open the URL Streamlit prints.
 
 ## Skills demonstrated
 
@@ -117,16 +130,7 @@ Population totals can be added across economies within a year. Adding them acros
 
 ## Interview Questions
 
-1. **When should I use Power Query or DAX?** Power Query shapes data during refresh. DAX measures respond to selections when the report runs.
-2. **How does a calculated column differ from a measure?** An imported calculated column stores one result per row. A measure evaluates for each visual's filter context.
-3. **What are row and filter context?** Row context identifies the current row in an iterator or calculated column. Filter context limits the rows visible to an expression.
-4. **What does CALCULATE do?** It evaluates an expression under modified filters and can turn row context into filter context. The ten-year comparison replaces date filters while retaining geography.
-5. **Why use a star schema?** Unique dimensions provide reusable labels and filters. Facts keep measurements at a clearly defined grain.
-6. **Why single-direction relationships?** Dimension filters flow into facts without creating competing paths between the long and wide tables.
-7. **How would you implement RLS?** Define roles under Manage roles, filter DimCountry by allowed region, test with View as and assign viewers to roles in the service. The World table stays visible unless separately restricted.
-8. **DirectQuery or Import?** Import caches data for fast analysis and needs refreshes. DirectQuery queries a supported source during interaction. These CSVs use Import.
-9. **Why use DIVIDE for growth?** It returns blank by default for a zero or missing denominator, including the first year's missing comparison.
-10. **How does RANKX respect region filters?** ALLSELECTED on country names removes the current name row while retaining external selections. RANKX compares the visible populations and assigns equal ranks to ties.
+This project's interview questions and answers are in the [interview handbook](../interview-handbook/README.md#4-worldscope--power-bi).
 
 ## Authors
 

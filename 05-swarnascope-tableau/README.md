@@ -4,6 +4,12 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB)
 ![pandas](https://img.shields.io/badge/pandas-data%20cleaning-150458)
 
+> Tableau dashboards that show how festivals, weddings and the gold rate shape a jewellery chain's sales and stock.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/SwarnaScope_Jewellery)** · [Tableau Public](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory) · [Tableau workbook](SwarnaScope_Jewellery_Analytics.twbx) · [Build guide](TABLEAU_BUILD_GUIDE.md) · [Interview notes](../interview-handbook/README.md#5-swarnascope--tableau)
+
+![Tableau Sales Overview dashboard](images/01_sales_overview.png)
+
 ## Business Problem
 
 A four-store jewellery chain in Jalgaon district wants to know where its sales and profit come from, how festivals and wedding seasons drive demand, how a rising gold rate changes what customers buy, and how much stock has been sitting in showrooms for too long. The Tableau dashboards answer these questions for the owner and store managers.
@@ -42,6 +48,13 @@ flowchart LR
 3. **Build in Tableau.** Follow the [Tableau build guide](TABLEAU_BUILD_GUIDE.md) for the data relationships, calculated fields, LOD expression, parameter, sheets and dashboards.
 4. **Publish.** Save to Tableau Public and add screenshots to `images/`.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Analytics Hub: sales overview](images/hub_dashboard.png) | ![Analytics Hub: gold price and demand](images/hub_gold_price.png) |
+| *Analytics Hub: sales overview* | *Analytics Hub: gold price and demand* |
+
 ## Key Insights
 
 - Net sales were **₹211.1 crore** over two years with **₹16.2 crore** gross profit, a **7.66%** margin, across 9,325 invoices.
@@ -67,10 +80,14 @@ Then open `SwarnaScope_Jewellery_Analytics.twbx` in Tableau Public Desktop, or r
 
 The workbook `SwarnaScope_Jewellery_Analytics.twbx` holds 8 worksheets and 2 dashboards built in Tableau Public Desktop.
 
-![Sales Overview](images/01_sales_overview.png)
 
 ![Gold Price and Inventory](images/02_gold_price_inventory.png)
 
 ## Tableau Public
 
 [View the interactive dashboards on Tableau Public](https://public.tableau.com/app/profile/raj.patil8469/viz/SwarnaScope_Jewellery_Analytics/GoldPriceandInventory)
+
+## Authors
+
+- Bhavesh Patil
+- Raj Patil

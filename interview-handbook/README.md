@@ -8,6 +8,7 @@ Practise the answers out loud. An interviewer cares less about the tool than abo
 
 1. [The 60-second introduction](#the-60-second-introduction)
 2. [Project questions](#project-questions)
+   - [Concept questions by project](#concept-questions-by-project)
 3. [Excel](#excel)
 4. [SQL](#sql)
 5. [Power BI and DAX](#power-bi-and-dax)
@@ -114,6 +115,93 @@ Say clearly that the datasets are simulated (except WorldScope, which uses World
 | Why focus on recall? | Missing a customer who is about to leave costs more than sending one extra reminder, so I chose the threshold that catches most churners. |
 | What is RFM? | Recency, frequency and monetary value. Together they describe how recently, how often and how much a customer buys. |
 | How did you avoid data leakage? | Imputation, scaling and encoding were fitted inside each cross-validation fold, never on the test data. |
+
+## Concept questions by project
+
+Short concept questions that each project helps you answer.
+
+### 1. DMart Retail — Excel
+
+1. **What is the grain of the data?** One product line in an order, identified by the order ID and product name.
+2. **Why count distinct orders?** A basket can have multiple lines. Counting rows would inflate order volume and understate average order value.
+3. **How is net sales revenue calculated?** Multiply quantity by unit price and then apply the line discount.
+4. **How do you calculate overall margin?** Divide total gross profit by total net revenue to weight the result by revenue.
+5. **How did you fix a missing city?** Join the store ID to the store master and restore its canonical city.
+6. **How did you handle text prices?** Strip the INR prefix when a numeric value is present. Restore unreadable fixed list prices from the product master.
+7. **When is SUMIFS useful here?** It sums revenue or profit only for lines matching the selected region and category.
+8. **Why use INDEX/MATCH alongside XLOOKUP?** It demonstrates an exact-match lookup that also works in older Excel releases.
+9. **How can one slicer control both PivotTables?** Give both PivotTables a shared source cache and select both under Report Connections.
+10. **What does festive uplift measure?** It compares mean daily revenue during March, October, and November with the other dates, including days with zero matching sales.
+
+### 2. SecureBank — SQL
+
+1. **What is the ledger grain?** One posting for one account. A transfer has two postings with a shared reference.
+2. **Why keep a foreign key on the counterparty?** It validates the recipient or sender account for the opposite transfer leg. It is optional for non-transfer postings.
+3. **When would you use LEFT JOIN?** When you need every account or branch on the left even if it has no matching card or employee.
+4. **How does HAVING differ from WHERE?** WHERE filters input rows. HAVING filters aggregate results after grouping.
+5. **How do RANK and DENSE_RANK handle ties?** They both give tied values the same rank. RANK skips positions after ties, while DENSE_RANK continues without gaps.
+6. **How do you reconstruct the balance after a posting?** Add the cumulative signed amount to the opening balance. Use timestamp and transaction ID to order ties consistently.
+7. **Why can a composite index help a statement?** The account equality narrows the index, and the time range reads a contiguous set of that account's postings.
+8. **Where is a recursive CTE useful here?** It creates a 12-month calendar so an account activity report can show months with zero postings.
+9. **Why put both transfer legs in one database transaction?** A failure can roll back both balance changes and both ledger postings.
+10. **Why combine fraud rules into a score?** It gives reviewers a consistent way to prioritize overlapping signals while preserving which rules fired.
+
+### 3. RailConnect — Python
+
+1. **What are the four OOP pillars?** Encapsulation groups state and behavior, abstraction presents a focused interface, inheritance shares behavior across related classes, and polymorphism lets subclasses respond differently through the same interface.
+2. **When would you use a list or a tuple?** Use a list for a collection that changes, such as a growing set of results. Use a tuple for a fixed record or an immutable sequence.
+3. **How do dictionaries and sets differ?** A dictionary maps keys to values, as the station index does. A set keeps unique values and supports efficient membership checks.
+4. **When do `except`, `else` and `finally` run?** `except` handles matching exceptions, `else` runs on successful completion of the try block, and `finally` runs when leaving it.
+5. **Why use `re.fullmatch` for PNRs?** It requires the entire string to conform to the ten-digit pattern, including its final character.
+6. **What does a generator do?** It yields values on demand and resumes from its last position. The CLI can pass a generator of table rows to its formatter.
+7. **What are `*args` and `**kwargs`?** They collect extra positional arguments into a tuple and extra keyword arguments into a dictionary, as the stage 4 quote function demonstrates.
+8. **What does a context manager do?** It manages setup and cleanup around a block. Opening a CSV with `with` closes the file when the block ends, including on errors.
+9. **Why use `Decimal` for fares?** It represents the decimal rates exactly and lets the fare rule specify how to round halves.
+10. **How would you test FIFO promotion?** Fill confirmed and RAC capacity, create multiple waitlisted bookings, cancel a confirmed ticket and assert that the earliest eligible passengers move up in order.
+
+### 4. WorldScope — Power BI
+
+1. **When should I use Power Query or DAX?** Power Query shapes data during refresh. DAX measures respond to selections when the report runs.
+2. **How does a calculated column differ from a measure?** An imported calculated column stores one result per row. A measure evaluates for each visual's filter context.
+3. **What are row and filter context?** Row context identifies the current row in an iterator or calculated column. Filter context limits the rows visible to an expression.
+4. **What does CALCULATE do?** It evaluates an expression under modified filters and can turn row context into filter context. The ten-year comparison replaces date filters while retaining geography.
+5. **Why use a star schema?** Unique dimensions provide reusable labels and filters. Facts keep measurements at a clearly defined grain.
+6. **Why single-direction relationships?** Dimension filters flow into facts without creating competing paths between the long and wide tables.
+7. **How would you implement RLS?** Define roles under Manage roles, filter DimCountry by allowed region, test with View as and assign viewers to roles in the service. The World table stays visible unless separately restricted.
+8. **DirectQuery or Import?** Import caches data for fast analysis and needs refreshes. DirectQuery queries a supported source during interaction. These CSVs use Import.
+9. **Why use DIVIDE for growth?** It returns blank by default for a zero or missing denominator, including the first year's missing comparison.
+10. **How does RANKX respect region filters?** ALLSELECTED on country names removes the current name row while retaining external selections. RANKX compares the visible populations and assigns equal ranks to ties.
+
+### 6. Smart Retail — Python EDA
+
+1. **When would you use median over mean?** Use median to describe a typical value in a skewed distribution. A small number of expensive orders can pull the mean upward.
+2. **What is positive skewness?** The distribution has a longer right tail. In this dataset, premium items extend the price tail.
+3. **How does the IQR method flag outliers?** Subtract Q1 from Q3, multiply by 1.5 and place fences below Q1 and above Q3. Treat flagged observations as candidates for review.
+4. **Why might Z-score and IQR disagree?** Z-score uses the mean and standard deviation, which can shift substantially with large values. The quartiles used by IQR are more resistant to extremes.
+5. **What does a p-value mean?** Under the null hypothesis and test assumptions, it is the probability of observing a test statistic as extreme as, or more extreme than, the one obtained.
+6. **How do Type I and Type II errors differ?** A Type I error rejects a true null. A Type II error fails to reject a false null.
+7. **When would you choose Spearman over Pearson?** Choose Spearman for a rank-based view of a monotonic relationship. Pearson measures linear association in the observed values.
+8. **When is a chi-square test of independence appropriate?** Use it for two categorical variables with independent observations and adequate expected counts in the contingency table.
+9. **What can a significant ANOVA tell you?** At least one group mean differs. Follow-up comparisons can identify which groups differ and account for multiple testing.
+10. **How do you avoid target leakage in churn?** Compute each feature using data available before a fixed cutoff and construct the outcome from a later fully observed window.
+
+### 7. IntelliMarket AI — Machine learning
+
+1. **What is the bias–variance trade-off?** A rigid model misses patterns. A very flexible tree can change dramatically with the training sample.
+2. **How do you detect overfitting?** Compare training and validation scores. A large persistent gap suggests reducing depth or complexity.
+3. **How do Ridge and Lasso differ?** Ridge shrinks squared coefficients. Lasso penalizes absolute coefficients and can set some to zero.
+4. **When does recall matter more than precision?** When losing a customer costs more than an extra reminder. Precision matters more for expensive incentives.
+5. **What does ROC-AUC measure?** The chance a random churner outranks a random returning buyer, with half credit for ties.
+6. **Where could leakage occur?** A September return on an August order could reveal later information. Check its recorded date before counting it.
+7. **Why five folds?** Each training row gets one validation prediction and the spread shows sensitivity to the split.
+8. **Why scale features?** Euclidean distance would otherwise give rupee amounts much more influence than fractional return rates.
+9. **How did you choose k?** Inspect inertia and silhouette, then check whether the profiles support different actions.
+10. **Why might trees beat linear regression?** A premium brand can add different amounts across product types. Trees capture those interactions automatically.
+11. **What does permutation importance show?** It measures the score lost after shuffling a field. Correlated fields can mask each other.
+12. **How did you handle imbalance?** Preserve class ratios in folds and use out-of-fold scores to tune the cost of false negatives against false positives.
+13. **Why serialize a pipeline?** It keeps imputers, category mappings and scaling consistent between training and serving.
+14. **What would you monitor after deployment?** Track input drift, MRP errors and recall once each 120-day window closes.
+15. **Why use PR-AUC?** It shows how many flagged buyers truly churn as recall changes. Compare it with the cohort prevalence.
 
 ## Excel
 

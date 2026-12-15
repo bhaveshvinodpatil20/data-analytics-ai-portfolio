@@ -5,6 +5,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from utils import inr_short
+
 PROJECT = Path(__file__).resolve().parents[2] / "06-smart-retail-eda"
 sys.path.insert(0, str(PROJECT / "src"))
 
@@ -29,7 +31,7 @@ def load_retail():
 def show_overview(frame):
     cards = kpis(frame)
     for column, (label, value) in zip(st.columns(5), cards.items()):
-        column.metric(label, f"{value:.1%}" if label.endswith("rate") else f"₹{value:,.0f}")
+        column.metric(label, f"{value:.1%}" if label.endswith("rate") else inr_short(value))
     st.caption("AOV uses matching line revenue divided by distinct orders. A category filter can include part of a basket. "
                "Return rate uses lines and repeat rate uses customers in the selection.")
     revenue = frame.groupby(["category", "channel"], as_index=False)["revenue"].sum()

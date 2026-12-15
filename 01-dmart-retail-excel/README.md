@@ -4,6 +4,12 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB)
 ![Streamlit](https://img.shields.io/badge/Streamlit-D8394C)
 
+> An Excel and Streamlit sales dashboard that shows which regions and categories drive a supermarket's revenue and where discounts erode margin.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/DMart_Retail)** · [Excel workbook](DMart_Retail_Dashboard.xlsx) · [Dashboard PDF](DMart_Retail_Dashboard.pdf) · [Interview notes](../interview-handbook/README.md#1-dmart-retail--excel)
+
+![Excel dashboard](images/dashboard_overview.png)
+
 ## Business Problem
 
 Which sales regions and product categories drive revenue, and where do discounts and unit costs reduce profit? This project gives a retail manager an Excel dashboard for reporting and a Streamlit dashboard for exploring the same order lines.
@@ -57,6 +63,13 @@ flowchart LR
 
 [Detailed Airtable import guide](../docs/AIRTABLE_GUIDE.md)
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![PivotTable dashboard with slicers](images/pivot_dashboard.png) | ![Interactive version in the Analytics Hub](images/hub_dashboard.png) |
+| *PivotTable dashboard with slicers* | *Interactive version in the Analytics Hub* |
+
 ## Key Insights
 
 - Net sales totaled **₹3,679,256.80** and gross profit reached **₹680,075.28**, an **18.48%** margin. The **5,565** distinct orders averaged **₹661.14**.
@@ -81,7 +94,7 @@ Open [dmart_workbook_base.xlsx](dmart_workbook_base.xlsx) in desktop Excel to re
 
 ## Live Demo
 
-[Open the local Analytics Hub](http://localhost:8501) after starting Streamlit, then choose **DMart Retail** in the sidebar. Hosted demo coming soon.
+Open the [DMart Retail page](https://data-analytics-ai-portfolio.streamlit.app/DMart_Retail) in the hosted Analytics Hub. To run it on your own machine, follow **How to run locally** and open the URL Streamlit prints.
 
 ## Skills demonstrated
 
@@ -97,16 +110,7 @@ An order number can occur on several lines, so a row count is useful for workloa
 
 ## Interview Questions
 
-1. **What is the grain of the data?** One product line in an order, identified by the order ID and product name.
-2. **Why count distinct orders?** A basket can have multiple lines. Counting rows would inflate order volume and understate average order value.
-3. **How is net sales revenue calculated?** Multiply quantity by unit price and then apply the line discount.
-4. **How do you calculate overall margin?** Divide total gross profit by total net revenue to weight the result by revenue.
-5. **How did you fix a missing city?** Join the store ID to the store master and restore its canonical city.
-6. **How did you handle text prices?** Strip the INR prefix when a numeric value is present. Restore unreadable fixed list prices from the product master.
-7. **When is SUMIFS useful here?** It sums revenue or profit only for lines matching the selected region and category.
-8. **Why use INDEX/MATCH alongside XLOOKUP?** It demonstrates an exact-match lookup that also works in older Excel releases.
-9. **How can one slicer control both PivotTables?** Give both PivotTables a shared source cache and select both under Report Connections.
-10. **What does festive uplift measure?** It compares mean daily revenue during March, October, and November with the other dates, including days with zero matching sales.
+This project's interview questions and answers are in the [interview handbook](../interview-handbook/README.md#1-dmart-retail--excel).
 
 ## Authors
 

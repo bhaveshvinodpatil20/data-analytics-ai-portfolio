@@ -3,6 +3,12 @@
 ![Python](https://img.shields.io/badge/Python-3.11-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-orange) ![Streamlit](https://img.shields.io/badge/Streamlit-1.45.1-red)
 [![IntelliMarket Live Demo](https://img.shields.io/badge/IntelliMarket-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://intellimarket-ml.streamlit.app/)
 
+> Machine learning for an Indian retailer: churn prediction, customer segments and MRP estimation, deployed as a Streamlit app.
+
+**[Live demo](https://data-analytics-ai-portfolio.streamlit.app/IntelliMarket_AI)** · [Live app](https://intellimarket-ml.streamlit.app/) · [Model card](models/model_card.md) · [Interview notes](../interview-handbook/README.md#7-intellimarket-ai--machine-learning)
+
+![Model summary in the Analytics Hub](images/hub_model_summary.png)
+
 ## Business Problem
 
 A retail team wants to check proposed catalog prices, decide who should receive a reminder and design campaigns for customers with different shopping habits. This is the **EDA → ML continuation of [Project 06](../06-smart-retail-eda/)**. The catalog model estimates MRP in rupees. It cannot tell us which price maximizes profit.
@@ -85,6 +91,17 @@ flowchart TD
 
 5. **Package and test.** Save preprocessing with each estimator so the app applies the training transformations. Copy only the runtime files into the app folder.
    _Screenshot placeholder — local dashboard and offline report._
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Churn model evaluation](images/churn.png) | ![Churn drivers](images/churn_drivers.png) |
+| *Churn model evaluation* | *Churn drivers* |
+| ![Price model fit](images/price.png) | ![Price drivers](images/price_drivers.png) |
+| *Price model fit* | *Price drivers* |
+| ![Customer segments](images/segments.png) | ![App architecture](images/architecture.png) |
+| *Customer segments* | *App architecture* |
 
 ## Key Insights
 
@@ -181,9 +198,7 @@ docker run --rm -p 8502:8501 intellimarket
 
 ## Live Demo
 
-[Open IntelliMarket AI on Streamlit](https://intellimarket-ml.streamlit.app/)
-
-To run it locally, start Streamlit and open the URL printed in the terminal.
+Open the [IntelliMarket AI page](https://data-analytics-ai-portfolio.streamlit.app/IntelliMarket_AI) in the hosted Analytics Hub. To run it on your own machine, follow **How to run locally** and open the URL Streamlit prints.
 
 ## Skills demonstrated
 
@@ -195,21 +210,7 @@ A customer can place one order with several items. Counting lines would make tha
 
 ## Interview Questions
 
-1. **What is the bias–variance trade-off?** A rigid model misses patterns. A very flexible tree can change dramatically with the training sample.
-2. **How do you detect overfitting?** Compare training and validation scores. A large persistent gap suggests reducing depth or complexity.
-3. **How do Ridge and Lasso differ?** Ridge shrinks squared coefficients. Lasso penalizes absolute coefficients and can set some to zero.
-4. **When does recall matter more than precision?** When losing a customer costs more than an extra reminder. Precision matters more for expensive incentives.
-5. **What does ROC-AUC measure?** The chance a random churner outranks a random returning buyer, with half credit for ties.
-6. **Where could leakage occur?** A September return on an August order could reveal later information. Check its recorded date before counting it.
-7. **Why five folds?** Each training row gets one validation prediction and the spread shows sensitivity to the split.
-8. **Why scale features?** Euclidean distance would otherwise give rupee amounts much more influence than fractional return rates.
-9. **How did you choose k?** Inspect inertia and silhouette, then check whether the profiles support different actions.
-10. **Why might trees beat linear regression?** A premium brand can add different amounts across product types. Trees capture those interactions automatically.
-11. **What does permutation importance show?** It measures the score lost after shuffling a field. Correlated fields can mask each other.
-12. **How did you handle imbalance?** Preserve class ratios in folds and use out-of-fold scores to tune the cost of false negatives against false positives.
-13. **Why serialize a pipeline?** It keeps imputers, category mappings and scaling consistent between training and serving.
-14. **What would you monitor after deployment?** Track input drift, MRP errors and recall once each 120-day window closes.
-15. **Why use PR-AUC?** It shows how many flagged buyers truly churn as recall changes. Compare it with the cohort prevalence.
+This project's interview questions and answers are in the [interview handbook](../interview-handbook/README.md#7-intellimarket-ai--machine-learning).
 
 ## Authors
 

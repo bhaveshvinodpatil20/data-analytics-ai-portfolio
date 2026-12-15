@@ -13,6 +13,8 @@ from railconnect.models import DATA_DIR, Passenger
 from railconnect.reservation_system import ReservationSystem
 from railconnect.validators import matches, passenger_errors
 
+px.defaults.color_discrete_sequence = ["#146C63"]
+
 
 @st.cache_data
 def load_history():

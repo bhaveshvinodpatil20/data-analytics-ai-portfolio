@@ -25,6 +25,16 @@ def page_header(title, description):
     st.write(description)
 
 
+def inr_short(value):
+    """Format rupees compactly in Indian units so KPI cards never truncate."""
+    if value is None or value != value:
+        return "—"
+    for size, unit in ((1e7, " Cr"), (1e5, " L")):
+        if abs(value) >= size:
+            return f"₹{value / size:,.2f}{unit}"
+    return f"₹{value:,.0f}"
+
+
 def kpi_card(label, value, delta=None):
     st.metric(label, value, delta, border=True)
 
